@@ -1,15 +1,36 @@
-name: Gerar LogFilter.exe
+name: CI e Build LogFilter.exe
+
 on:
-  workflow_dispatch:
   push:
+    branches: ["main"]
     tags: ["v*"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
 jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: pytest -q tests
+
   windows:
+    needs: test
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: { python-version: "3.12" }
+        with:
+          python-version: "3.12"
       - run: pip install -r requirements-build.txt
       - run: pyinstaller --noconfirm --clean LogFilter.spec
       - name: Teste de fumaça do executável
@@ -19,8 +40,16 @@ jobs:
           Start-Sleep 8
           $s = Invoke-RestMethod http://127.0.0.1:8799/status
           if (-not $s.carregado) { throw "API sem dados" }
+          if ($s.versao -ne "2.0.0") { throw "Versão inesperada: $($s.versao)" }
           $h = Invoke-WebRequest http://127.0.0.1:8799/ -UseBasicParsing
           if ($h.Content -notmatch "Filtro de logs") { throw "frontend nao serviu" }
           Stop-Process $p
       - uses: actions/upload-artifact@v4
-        with: { name: LogFilter-windows, path: dist/LogFilter.exe }
+        with:
+          name: LogFilter-windows
+          path: dist/LogFilter.exe
+      - name: Publicar GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/LogFilter.exe

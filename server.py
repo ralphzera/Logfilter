@@ -1,7 +1,7 @@
 """Servidor único: API do backend (app.main) + interface web (pasta frontend/).
 
-Acrescenta ao backend original: /status, /recarregar (carga automática de Área de Trabalho/29/29)
-e /funcionarios (cadastro de nomes usado pelo filtro por nome).
+Acrescenta ao backend original: /status, /recarregar (carga automática de Área de Trabalho/29/29),
+/funcionarios (cadastro de nomes usado pelo filtro por nome) e /historico (snapshots SQLite).
 """
 from __future__ import annotations
 
@@ -16,7 +16,9 @@ from fastapi import Body, HTTPException
 from fastapi.staticfiles import StaticFiles
 
 from app import filtros
-from app.main import STATE, _carregar_pasta, app
+from app.filtros import resumo_geral
+from app.historico import listar_cargas, remover_carga, salvar_carga
+from app.main import STATE, STATE_LOCK, _carregar_pasta, app
 
 PASTA_PADRAO = ("29", "29")  # Área de Trabalho / 29 / 29
 
@@ -59,7 +61,8 @@ def desktops() -> list[Path]:
     vistos, res = set(), []
     for c in cands:
         if c and c not in vistos and c.is_dir():
-            vistos.add(c); res.append(c)
+            vistos.add(c)
+            res.append(c)
     return res
 
 
@@ -68,7 +71,12 @@ def _tem_txt(p: Path) -> bool:
 
 
 def achar_pasta_logs() -> Optional[Path]:
-    """Área de Trabalho/29/29; se não existir, Área de Trabalho/29 (quando tiver .txt dentro)."""
+    """LOGFILTER_DEFAULT_DIR; senão Área de Trabalho/29/29; senão Área de Trabalho/29."""
+    custom = os.environ.get("LOGFILTER_DEFAULT_DIR", "").strip()
+    if custom:
+        cp = Path(custom)
+        if _tem_txt(cp):
+            return cp
     ds = desktops()
     for d in ds:
         if _tem_txt(d.joinpath(*PASTA_PADRAO)):
@@ -116,12 +124,14 @@ filtros.NOMES.update(_ler_nomes())
 
 @app.get("/funcionarios", summary="Funcionários vistos nos logs + nomes cadastrados")
 def funcionarios():
+    with STATE_LOCK:
+        entradas = list(STATE["entradas"])
     cpfs: dict[str, dict] = defaultdict(lambda: {"vendas": set(), "frentistas": set()})
     por_venda_cpf: dict[int, str] = {}
-    for e in STATE["entradas"]:
+    for e in entradas:
         if e.venda_seq is not None and e.campos.get("cpf_funcionario"):
             por_venda_cpf[e.venda_seq] = e.campos["cpf_funcionario"]
-    for e in STATE["entradas"]:
+    for e in entradas:
         cpf = por_venda_cpf.get(e.venda_seq) if e.venda_seq is not None else None
         if not cpf:
             continue
@@ -153,27 +163,61 @@ def salvar_funcionarios(nomes: dict[str, str] = Body(..., embed=True)):
 
 @app.get("/status", summary="Situação da carga atual (usado pela interface)")
 def status():
-    es = STATE["entradas"]
+    with STATE_LOCK:
+        es = list(STATE["entradas"])
+        arqs = list(STATE["arquivos"])
+        origem = STATE.get("origem")
     return {
+        "versao": "2.0.0",
+        "modo_rede": os.environ.get("LOGFILTER_REDE") == "1",
         "carregado": bool(es),
-        "arquivos": STATE["arquivos"],
+        "arquivos": arqs,
         "entradas": len(es),
-        "origem": STATE.get("origem"),
-        "pasta_padrao": str(Path("Área de Trabalho", *PASTA_PADRAO)),
+        "origem": origem,
+        "pasta_padrao": os.environ.get("LOGFILTER_DEFAULT_DIR") or str(Path("Área de Trabalho", *PASTA_PADRAO)),
         "periodo": [es[0].ts.isoformat(sep=" "), es[-1].ts.isoformat(sep=" ")] if es else None,
     }
 
 
 @app.post("/recarregar", summary="Lê de novo Área de Trabalho/29/29 (ou a última pasta carregada)")
 def recarregar():
-    origem = STATE.get("origem")
+    with STATE_LOCK:
+        origem = STATE.get("origem")
     if origem and Path(origem).is_dir():
         _carregar_pasta(origem)
-        return {"origem": origem, "entradas": len(STATE["entradas"])}
+        with STATE_LOCK:
+            return {"origem": origem, "entradas": len(STATE["entradas"])}
     p = carregar_automatico()
     if not p:
         raise HTTPException(404, "Pasta não encontrada: Área de Trabalho\\29\\29. Carregue os arquivos manualmente.")
-    return {"origem": p, "entradas": len(STATE["entradas"])}
+    with STATE_LOCK:
+        return {"origem": p, "entradas": len(STATE["entradas"])}
+
+
+# ------------------------------------------------------------------ histórico SQLite
+
+@app.get("/historico", summary="Lista snapshots de cargas salvas no histórico SQLite")
+def historico_listar():
+    return {"itens": listar_cargas()}
+
+
+@app.post("/historico", summary="Salva um snapshot resumido da carga atual no SQLite")
+def historico_salvar(rotulo: Optional[str] = Body(None, embed=True)):
+    st = status()
+    if not st["carregado"]:
+        raise HTTPException(409, "Nenhum log carregado para salvar no histórico.")
+    with STATE_LOCK:
+        es = list(STATE["entradas"])
+    resumo = resumo_geral(es)
+    item = salvar_carga(rotulo, st, resumo)
+    return {"item": item}
+
+
+@app.delete("/historico/{carga_id}", summary="Remove um snapshot do histórico")
+def historico_remover(carga_id: int):
+    if not remover_carga(carga_id):
+        raise HTTPException(404, "Snapshot de histórico não encontrado")
+    return {"removido": carga_id}
 
 
 # Deve ser a última rota registrada: serve index.html, app.js, app.css.

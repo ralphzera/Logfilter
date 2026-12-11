@@ -44,6 +44,8 @@ class Filtro:
     turno: Optional[str] = None
 
     def __post_init__(self):
+        if self.regex and len(self.regex) > 250:
+            raise ValueError("Expressão regular muito longa (máx. 250 caracteres)")
         self._rx = re.compile(self.regex, re.I | re.S) if self.regex else None
         self._t = self.texto.lower() if self.texto else None
         self._x = self.excluir_texto.lower() if self.excluir_texto else None
@@ -198,6 +200,26 @@ def resumir_vendas(entradas: Iterable[Entry]) -> list[dict]:
             v["qtd_abastecimentos"] = len(cs)
         v["alertas"] = _alertas_venda(v)
         out.append(v)
+
+    nsu_por_venda: dict[str, list[int]] = defaultdict(list)
+    for v in out:
+        vistos_na_venda: set[str] = set()
+        for p in v.get("pagamentos") or []:
+            nsu = str(p.get("nsu") or "").strip()
+            if nsu and nsu not in vistos_na_venda:
+                vistos_na_venda.add(nsu)
+                nsu_por_venda[nsu].append(v["venda_seq"])
+
+    for v in out:
+        vistos_na_venda = set()
+        for p in v.get("pagamentos") or []:
+            nsu = str(p.get("nsu") or "").strip()
+            if nsu and nsu not in vistos_na_venda:
+                vistos_na_venda.add(nsu)
+                seqs = nsu_por_venda.get(nsu, [])
+                if len(seqs) > 1:
+                    v["alertas"].append(f"NSU duplicado ({nsu}) nas vendas {', '.join(map(str, seqs))}")
+
     return out
 
 

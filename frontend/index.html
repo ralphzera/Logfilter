@@ -94,6 +94,7 @@
         <button role="tab" data-tab="vendas">Vendas <span class="count" id="c-vendas"></span></button>
         <button role="tab" data-tab="entradas">Entradas <span class="count" id="c-entradas"></span></button>
         <button role="tab" data-tab="anomalias">Anomalias <span class="count alert" id="c-anomalias"></span></button>
+        <button role="tab" data-tab="historico">Histórico</button>
       </nav>
       <div class="top-actions">
         <label class="switch" title="Esconde CPF, CNPJ, NSU e autorização na tela e nas exportações">
@@ -102,7 +103,8 @@
         <div class="menu">
           <button class="btn" id="exportar" type="button">Exportar ▾</button>
           <div class="menu-list" id="menu-export" hidden>
-            <button data-fmt="csv" type="button">Planilha (CSV)</button>
+            <button data-fmt="csv" type="button">Entradas (CSV)</button>
+            <button data-fmt="vendas-csv" type="button">Vendas (CSV)</button>
             <button data-fmt="jsonl" type="button">JSON Lines</button>
           </div>
         </div>

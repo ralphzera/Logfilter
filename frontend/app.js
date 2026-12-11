@@ -34,9 +34,29 @@ const S = {
 };
 
 /* ---------------------------------------------------------------- API */
-async function api(caminho, params, opts) {
+function getApiToken() {
+  try { return sessionStorage.getItem("logfilter_token") || ""; } catch { return ""; }
+}
+function setApiToken(tok) {
+  try {
+    if (tok) sessionStorage.setItem("logfilter_token", tok);
+    else sessionStorage.removeItem("logfilter_token");
+  } catch { /* sem storage */ }
+}
+async function api(caminho, params, opts = {}) {
   const url = caminho + (params && [...params].length ? "?" + params : "");
-  const r = await fetch(url, opts);
+  const headers = new Headers(opts.headers || {});
+  const tok = getApiToken();
+  if (tok && !headers.has("X-API-Token")) headers.set("X-API-Token", tok);
+  let r = await fetch(url, { ...opts, headers });
+  if (r.status === 401) {
+    const informado = window.prompt("Este servidor está em modo rede protegido.\nInforme o token de acesso exibido no terminal:");
+    if (informado && informado.trim()) {
+      setApiToken(informado.trim());
+      headers.set("X-API-Token", informado.trim());
+      r = await fetch(url, { ...opts, headers });
+    }
+  }
   if (!r.ok) {
     let msg = r.statusText;
     try { const j = await r.json(); msg = typeof j.detail === "string" ? j.detail : JSON.stringify(j.detail); } catch { /* corpo não-JSON */ }
@@ -147,7 +167,15 @@ async function aplicarStatus() {
 async function atualizar() {
   const meu = ++S.token;
   renderStatus();
-  if (!S.status?.carregado) { $("#c-vendas").textContent = $("#c-entradas").textContent = $("#c-anomalias").textContent = ""; return vazio(); }
+  if (!S.status?.carregado) {
+    $("#c-vendas").textContent = $("#c-entradas").textContent = $("#c-anomalias").textContent = "";
+    if (S.aba === "historico") {
+      carregando(true);
+      try { await renderAba(meu); } catch (e) { if (meu === S.token) erroTela(e); } finally { if (meu === S.token) carregando(false); }
+      return;
+    }
+    return vazio();
+  }
   carregando(true);
   try {
     S.resumo = await api("/resumo", filtrosAtuais());
@@ -185,7 +213,7 @@ function erroTela(e) {
     <button class="btn" type="button" data-acao="limpar">Limpar filtros</button></div>`;
 }
 async function renderAba(meu) {
-  const f = { resumo: viewResumo, vendas: viewVendas, entradas: viewEntradas, anomalias: viewAnomalias }[S.aba];
+  const f = { resumo: viewResumo, vendas: viewVendas, entradas: viewEntradas, anomalias: viewAnomalias, historico: viewHistorico }[S.aba];
   const html = await f();
   if (meu !== S.token) return;
   $("#conteudo").innerHTML = html;
@@ -347,11 +375,64 @@ function fecharGaveta() {
   $("#drawer").classList.remove("open"); $("#drawer").setAttribute("aria-hidden", "true"); $("#scrim").hidden = true;
 }
 
+/* ---------------------------------------------------------------- Histórico */
+async function viewHistorico() {
+  const r = await api("/historico");
+  const itens = r.itens || [];
+  const podeSalvar = Boolean(S.status?.carregado);
+  const linhas = itens.map(h => {
+    const per = h.periodo ? `${esc(h.periodo[0].slice(0, 19))} → ${esc(h.periodo[1].slice(0, 19))}` : "—";
+    const arqs = (h.arquivos || []).join(", ");
+    return `<tr>
+      <td><b>${esc(h.rotulo)}</b><div class="dim">${esc(h.criado_em.replace("T", " ").slice(0, 19))} UTC</div></td>
+      <td title="${esc(arqs)}">${esc(h.origem || "envio manual")}<div class="dim">${(h.arquivos || []).length} arquivo(s)</div></td>
+      <td>${per}</td>
+      <td class="n">${nf(h.total_vendas)}</td>
+      <td class="n">${h.vendas_com_alerta ? `<span class="pill bad">${nf(h.vendas_com_alerta)}</span>` : `<span class="pill ok">0</span>`}</td>
+      <td class="n">${brl(h.valor_pago_total)}</td>
+      <td class="n"><button class="btn ghost" type="button" data-rm-hist="${h.id}">Excluir</button></td>
+    </tr>`;
+  }).join("");
+  return `<div class="barra-ferramentas">
+    <button class="btn primary" type="button" data-acao="salvar-historico" ${podeSalvar ? "" : "disabled"}>Salvar análise atual no histórico</button>
+    <span class="dim">${podeSalvar ? "Grava um resumo permanente em SQLite local para comparar cargas anteriores." : "Carregue os logs para salvar um novo snapshot."}</span>
+  </div>
+  <div class="tabela-wrap"><table><thead><tr><th>Rótulo / Data</th><th>Origem</th><th>Período</th><th class="n">Vendas</th><th class="n">Divergências</th><th class="n">Valor pago</th><th class="n">Ações</th></tr></thead>
+    <tbody>${linhas || `<tr><td colspan="7" class="dim">Nenhuma análise salva ainda no histórico SQLite.</td></tr>`}</tbody></table></div>`;
+}
+async function salvarHistorico() {
+  const padrao = `Carga ${new Date().toLocaleString("pt-BR")}`;
+  const rotulo = window.prompt("Nome/rótulo para identificar esta análise no histórico:", padrao);
+  if (rotulo === null) return;
+  try {
+    await api("/historico", null, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ rotulo }) });
+    toast("Análise salva no histórico.");
+    atualizar();
+  } catch (e) { toast("Falha ao salvar histórico: " + e.message, true); }
+}
+async function removerHistorico(id) {
+  try {
+    await api(`/historico/${id}`, null, { method: "DELETE" });
+    toast("Registro removido do histórico.");
+    atualizar();
+  } catch (e) { toast("Falha ao remover: " + e.message, true); }
+}
+
 /* ---------------------------------------------------------------- exportar */
 function exportar(formato) {
-  const p = filtrosAtuais(); p.set("formato", formato); p.set("mascarar", $("#mascarar").checked);
+  const p = filtrosAtuais();
+  p.set("mascarar", $("#mascarar").checked);
+  const tok = getApiToken();
+  if (tok) p.set("token", tok);
+  let rota = "/exportar?";
+  if (formato === "vendas-csv") {
+    if (S.vendas.soAlertas) p.set("somente_alertas", "true");
+    rota = "/exportar-vendas?";
+  } else {
+    p.set("formato", formato);
+  }
   const a = document.createElement("a");
-  a.href = "/exportar?" + p; a.download = "";
+  a.href = rota + p; a.download = "";
   document.body.append(a); a.click(); a.remove();
   $("#menu-export").hidden = true;
 }
@@ -360,9 +441,15 @@ function exportar(formato) {
 function trocarAba(aba) {
   S.aba = aba;
   $$("#tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === aba));
-  if (S.status?.carregado) { const meu = ++S.token; carregando(true); renderAba(meu).catch(erroTela).finally(() => { if (meu === S.token) carregando(false); }); }
+  if (S.status?.carregado || aba === "historico") {
+    const meu = ++S.token;
+    carregando(true);
+    renderAba(meu).catch(erroTela).finally(() => { if (meu === S.token) carregando(false); });
+  }
 }
 function init() {
+  const urlParams = new URLSearchParams(location.search);
+  if (urlParams.get("token")) setApiToken(urlParams.get("token"));
   // chips de tipo
   $("#chips-tipos").innerHTML = TIPOS.map(t => `<button type="button" data-v="${t}">${t}</button>`).join("");
   $$("#filtros .chips").forEach(g => $$("button", g).forEach(b => b.setAttribute("aria-pressed", "false")));
@@ -401,7 +488,9 @@ function init() {
   $("#conteudo").addEventListener("click", e => {
     const t = e.target;
     const ac = t.closest("[data-acao]");
-    if (ac) { ({ recarregar, arquivos: () => $("#file-arquivos").click(), pasta: () => $("#file-pasta").click(), limpar: () => { limparFiltros(); aplicar(); } })[ac.dataset.acao]?.(); return; }
+    if (ac) { ({ recarregar, arquivos: () => $("#file-arquivos").click(), pasta: () => $("#file-pasta").click(), limpar: () => { limparFiltros(); aplicar(); }, "salvar-historico": salvarHistorico })[ac.dataset.acao]?.(); return; }
+    const rmHist = t.closest("[data-rm-hist]");
+    if (rmHist) { removerHistorico(rmHist.dataset.rmHist); return; }
     const set = t.closest("[data-set]");
     if (set) {
       const nome = set.dataset.set, val = set.dataset.val;

@@ -57,7 +57,22 @@ class Entry:
             texto = texto[:max_texto] + f"… [+{len(texto) - max_texto} chars]"
         campos = self.campos
         if mascarar:
-            campos = {k: (mascarar_pii(v) if isinstance(v, str) else v) for k, v in campos.items()}
+            campos = {}
+            for k, v in self.campos.items():
+                if isinstance(v, str):
+                    campos[k] = mascarar_pii(v)
+                elif k == "pagamentos" and isinstance(v, list):
+                    pags = []
+                    for p in v:
+                        pc = dict(p)
+                        if pc.get("nsu"):
+                            pc["nsu"] = "***"
+                        if pc.get("autorizacao"):
+                            pc["autorizacao"] = "***"
+                        pags.append(pc)
+                    campos[k] = pags
+                else:
+                    campos[k] = v
         return {
             "idx": self.idx,
             "arquivo": self.arquivo,
@@ -113,7 +128,9 @@ def _classificar(corpo: str) -> tuple[str, str, dict, dict]:
             campos["pagamentos"] = [
                 {"tipo": p.get("TIPO"), "tipo_cartao": p.get("TIPO_CARTAO"),
                  "bandeira": p.get("BANDEIRAERP") or p.get("BANDEIRA"),
-                 "valor": _num(p.get("VALOR"))} for p in pag
+                 "valor": _num(p.get("VALOR")),
+                 "nsu": p.get("NSU"),
+                 "autorizacao": p.get("AUTORIZACAO")} for p in pag
             ]
             campos["valor_pago"] = round(sum(p["valor"] or 0 for p in campos["pagamentos"]), 2)
             campos["abastecimentos"] = [a.get("CODIGO") for a in pacote.get("ABASTECIMENTOS") or []]
