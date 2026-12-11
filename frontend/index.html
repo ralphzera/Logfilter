@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filtro de logs · webPostoSIGAF</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f2428'/%3E%3Cpath d='M9 24V9h8v15M9 14h8M19 12l4 3v7a1.5 1.5 0 003 0v-9l-3-3' fill='none' stroke='%23e8a500' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="shell">
+
+  <aside class="rail" id="rail" aria-label="Filtros">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M9 24V9h8v15M9 14h8M19 12l4 3v7a1.5 1.5 0 003 0v-9l-3-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div><b>Filtro de logs</b><small>webPostoSIGAFServer</small></div>
+    </div>
+
+    <form id="filtros" autocomplete="off">
+      <fieldset>
+        <legend>Período</legend>
+        <label>De <input type="datetime-local" name="inicio" step="1"></label>
+        <label>Até <input type="datetime-local" name="fim" step="1"></label>
+        <div class="quick" id="quick-periodo"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Venda</legend>
+        <label>Funcionário (nome) <input name="funcionario" list="lista-nomes" placeholder="ex.: João"></label>
+        <datalist id="lista-nomes"></datalist>
+        <div class="two">
+          <label>Bomba <input name="bomba" inputmode="numeric" placeholder="7"></label>
+          <label>Nº da venda <input name="venda_seq" inputmode="numeric" placeholder="56"></label>
+        </div>
+        <label>CPF do funcionário <input name="cpf_funcionario" inputmode="numeric" placeholder="só números"></label>
+        <div class="two">
+          <label>Frentista <input name="frentista" placeholder="00117"></label>
+          <label>Placa <input name="placa" placeholder="ABC1D23"></label>
+        </div>
+        <label>ID da venda <input name="id_venda"></label>
+        <div class="two">
+          <label>Valor mín. <input name="valor_min" inputmode="decimal" placeholder="0,00"></label>
+          <label>Valor máx. <input name="valor_max" inputmode="decimal"></label>
+        </div>
+        <label>Turno <input name="turno" placeholder="1º TURNO"></label>
+        <p class="hint">Bomba, CPF, frentista, placa e ID trazem a venda inteira.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Texto</legend>
+        <label>Contém <input name="texto"></label>
+        <label>Não contém <input name="excluir_texto"></label>
+        <label>Expressão regular <input name="regex" class="mono"></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Nível</legend>
+        <div class="chips" data-name="niveis">
+          <button type="button" data-v="INFO">Info</button>
+          <button type="button" data-v="WARN" class="warn">Aviso</button>
+          <button type="button" data-v="ERROR" class="err">Erro</button>
+        </div>
+      </fieldset>
+
+      <details>
+        <summary>Tipo de evento</summary>
+        <div class="chips wrap" data-name="tipos" id="chips-tipos"></div>
+      </details>
+
+      <details>
+        <summary>Banco e função</summary>
+        <label>Tabelas <input name="tabelas" placeholder="pedido,abastecimentos"></label>
+        <div class="chips" data-name="operacoes">
+          <button type="button" data-v="INSERT">INSERT</button>
+          <button type="button" data-v="UPDATE">UPDATE</button>
+          <button type="button" data-v="DELETE">DELETE</button>
+        </div>
+        <label>Funções <input name="funcoes" placeholder="GERAR_VENDA_COMPLETA"></label>
+        <label>Arquivo <input name="arquivo" placeholder="parte do nome"></label>
+      </details>
+    </form>
+
+    <div class="rail-actions">
+      <button class="btn primary" id="aplicar" type="button">Aplicar filtros</button>
+      <button class="btn ghost" id="limpar" type="button">Limpar</button>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="top">
+      <button class="icon-btn rail-toggle" id="rail-toggle" type="button" aria-label="Mostrar filtros"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      <nav class="tabs" id="tabs" role="tablist">
+        <button role="tab" data-tab="resumo" aria-selected="true">Resumo</button>
+        <button role="tab" data-tab="vendas">Vendas <span class="count" id="c-vendas"></span></button>
+        <button role="tab" data-tab="entradas">Entradas <span class="count" id="c-entradas"></span></button>
+        <button role="tab" data-tab="anomalias">Anomalias <span class="count alert" id="c-anomalias"></span></button>
+      </nav>
+      <div class="top-actions">
+        <label class="switch" title="Esconde CPF, CNPJ, NSU e autorização na tela e nas exportações">
+          <input type="checkbox" id="mascarar" checked><span></span> Ocultar CPF/NSU
+        </label>
+        <div class="menu">
+          <button class="btn" id="exportar" type="button">Exportar ▾</button>
+          <div class="menu-list" id="menu-export" hidden>
+            <button data-fmt="csv" type="button">Planilha (CSV)</button>
+            <button data-fmt="jsonl" type="button">JSON Lines</button>
+          </div>
+        </div>
+        <button class="btn" id="funcionarios" type="button">Funcionários</button>
+        <button class="btn" id="carregar" type="button">Carregar logs</button>
+        <button class="icon-btn" id="tema" type="button" aria-label="Alternar tema"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 3a7 7 0 000 14z" fill="currentColor"/></svg></button>
+      </div>
+    </header>
+
+    <div class="loadbar" id="loadbar"><i></i></div>
+    <div class="statusline" id="statusline"></div>
+
+    <main id="conteudo" tabindex="-1"></main>
+  </div>
+</div>
+
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Detalhe da venda">
+  <button class="icon-btn drawer-close" id="drawer-close" type="button" aria-label="Fechar"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+  <div class="drawer-body" id="drawer-body"></div>
+</aside>
+<div class="scrim" id="scrim" hidden></div>
+
+<div class="dropveil" id="dropveil" hidden><div>Solte os arquivos .txt ou .zip aqui</div></div>
+<input type="file" id="file-arquivos" accept=".txt,.zip" multiple hidden>
+<input type="file" id="file-pasta" webkitdirectory multiple hidden>
+<dialog id="dlg-func" aria-labelledby="dlg-titulo">
+  <form method="dialog" class="dlg-corpo">
+    <header><h2 id="dlg-titulo">Funcionários</h2><button class="icon-btn" value="cancel" aria-label="Fechar"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></header>
+    <p class="dim">Digite o nome de cada pessoa uma vez. O nome fica salvo neste computador e passa a valer nos filtros e nas telas.</p>
+    <div class="tabela-wrap dlg-lista"><table><thead><tr><th>Nome</th><th>CPF</th><th>Frentista</th><th class="n">Vendas</th></tr></thead><tbody id="func-linhas"></tbody></table></div>
+    <footer><span class="dim" id="func-arquivo"></span><button class="btn" value="cancel">Cancelar</button><button class="btn primary" id="func-salvar" value="ok">Salvar nomes</button></footer>
+  </form>
+</dialog>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

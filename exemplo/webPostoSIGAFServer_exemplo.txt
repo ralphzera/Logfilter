@@ -1,0 +1,404 @@
+2026-10-29 06:43:25.007 Funcao:GERAR_VENDA_COMPLETA    -Pacote:{"CPF_FUNCIONARIO": "22301423727", "PLACA": "ABC1D23", "IDENTIFICADOR": "ID1", "PAGAMENTOS": [{"TIPO": "CARTAO", "TIPO_CARTAO": "C", "BANDEIRAERP": "VISA", "VALOR": "232.70", "NSU": "483452", "AUTORIZACAO": "1950"}], "ABASTECIMENTOS": [{"CODIGO": "1001"}], "PRODUTOS": []}    -Token:{}
+2026-10-29 06:43:25.014 SQL-UPDATE: UPDATE abastecimentos SET  total = 232.7,qtdecbc = 38.59,pu = 6.03,bomba = '007',codpro = '00001',idfrentista = '00117',turno = '1º TURNO',encerrante = 76510 WHERE controle = 1001
+2026-10-29 06:43:25.021 SQL-UPDATE: UPDATE abastecimentos SET  total = 232.7,qtdecbc = 38.59,pu = 6.03,bomba = '007',codpro = '00001',idfrentista = '00117',turno = '1º TURNO',encerrante = 38140 WHERE controle = 1001
+2026-10-29 06:43:25.028 SQL-UPDATE: UPDATE pedido SET valortotal = 232.7,cupom = '4001',turno = '1º TURNO',vendedor = '00117' WHERE id = 1
+2026-10-29 06:43:25.035 SQL-INSERT: INSERT INTO nfce (numero,serie) VALUES (4001,1)
+2026-10-29 06:43:25.042 Versao Layout 4.00
+Status Codigo: 100
+Status Descricao: Autorizado o uso da NF-e
+chNFe: 22462643702723895561681175957066948902736088
+2026-10-29 06:43:25.049 Retorno:{"RET": 0, "MEN": "Venda gerada com sucesso", "OBJ": {"id_venda": "90001"}}
+2026-10-29 06:46:08.007 Funcao:GERAR_VENDA_COMPLETA    -Pacote:{"CPF_FUNCIONARIO": "22301423727", "PLACA": "QWE4R56", "IDENTIFICADOR": "ID2", "PAGAMENTOS": [{"TIPO": "CARTAO", "TIPO_CARTAO": "C", "BANDEIRAERP": "VISA", "VALOR": "65.00", "NSU": "334083", "AUTORIZACAO": "2013"}], "ABASTECIMENTOS": [{"CODIGO": "1002"}], "PRODUTOS": []}    -Token:{}
+2026-10-29 06:46:08.014 SQL-UPDATE: UPDATE abastecimentos SET  total = 65.0,qtdecbc = 10.78,pu = 6.03,bomba = '007',codpro = '00001',idfrentista = '00117',turno = '1º TURNO',encerrante = 85642 WHERE controle = 1002
+2026-10-29 06:46:08.021 SQL-UPDATE: UPDATE abastecimentos SET  total = 65.0,qtdecbc = 10.78,pu = 6.03,bomba = '007',codpro = '00001',idfrentista = '00117',turno = '1º TURNO',encerrante = 86748 WHERE controle = 1002
+2026-10-29 06:46:08.028 SQL-UPDATE: UPDATE pedido SET valortotal = 65.0,cupom = '4002',turno = '1º TURNO',vendedor = '00117' WHERE id = 2
+2026-10-29 06:46:08.035 SQL-INSERT: INSERT INTO nfce (numero,serie) VALUES (4002,1)
+2026-10-29 06:46:08.042 Versao Layout 4.00
+Status Codigo: 100
+Status Descricao: Autorizado o uso da NF-e
+chNFe: 18310451195190555416748723063925855459531284
+2026-10-29 06:46:08.049 Retorno:{"RET": 0, "MEN": "Venda gerada com sucesso", "OBJ": {"id_venda": "90002"}}
+2026-10-29 06:51:33.007 Funcao:GERAR_VENDA_COMPLETA    -Pacote:{"CPF_FUNCIONARIO": "22301423727", "PLACA": "QWE4R56", "IDENTIFICADOR": "ID3", "PAGAMENTOS": [{"TIPO": "CARTAO", "TIPO_CARTAO": "C", "BANDEIRAERP": "VISA", "VALOR": "167.03", "NSU": "698646", "AUTORIZACAO": "6054"}], "ABASTECIMENTOS": [{"CODIGO": "1003"}], "PRODUTOS": []}    -Token:{}
+2026-10-29 06:51:33.014 SQL-UPDATE: UPDATE abastecimentos SET  total = 167.03,qtdecbc = 27.7,pu = 6.03,bomba = '005',codpro = '00001',idfrentista = '00117',turno = '1º TURNO',encerrante = 83434 WHERE controle = 1003
+2026-10-29 06:51:33.021 SQL-UPDATE: UPDATE abastecimentos SET  total = 167.03,qtdecbc = 27.7,pu = 6.03,bomba = '005',codpro = '00001',idfrentista = '00117',turno = '1º TURNO',encerrante = 33688 WHERE controle = 1003
+2026-10-29 06:51:33.028 SQL-UPDATE: UPDATE pedido SET valortotal = 167.03,cupom = '4003',turno = '1º TURNO',vendedor = '00117' WHERE id = 3
+2026-10-29 06:51:33.035 SQL-INSERT: INSERT INTO nfce (numero,serie) VALUES (4003,1)
+2026-10-29 06:51:33.042 Versao Layout 4.00
+Status Codigo: 100
+Status Descricao: Autorizado o uso da NF-e
+chNFe: 43517349987966184186573576087811654124952546
+2026-10-29 06:51:33.049 Retorno:{"RET": 0, "MEN": "Venda gerada com sucesso", "OBJ": {"id_venda": "90003"}}
+2026-10-29 06:55:23.007 Funcao:GERAR_VENDA_COMPLETA    -Pacote:{"CPF_FUNCIONARIO": "22301423727", "PLACA": "QWE4R56", "IDENTIFICADOR": "ID4", "PAGAMENTOS": [{"TIPO": "CARTAO", "TIPO_CARTAO": "C", "BANDEIRAERP": "VISA", "VALOR": "208.22", "NSU": "620528", "AUTORIZACAO": "9711"}], "ABASTECIMENTOS": [{"CODIGO": "1004"}], "PRODUTOS": []}    -Token:{}
+2026-10-29 06:55:23.014 SQL-UPDATE: UPDATE abastecimentos SET  total = 208.22,qtdecbc = 34.53,pu = 6.03,bomba = '002',codpro = '00001',idfrentista = '00117',turno = '1º TURNO',encerrante = 66045 WHERE controle = 1004
+2026-10-29 06:55:23.021 SQL-UPDATE: UPDATE abastecimentos SET  total = 208.22,qtdecbc = 34.53,pu = 6.03,bomba = '002',codpro = '00001',idfrentista = '00117',turno = '1º TURNO',encerrante = 51175 WHERE controle = 1004
+2026-10-29 06:55:23.028 SQL-UPDATE: UPDATE pedido SET valortotal = 208.22,cupom = '4004',turno = '1º TURNO',vendedor = '00117' WHERE id = 4
+2026-10-29 06:55:23.035 SQL-INSERT: INSERT INTO nfce (numero,serie) VALUES (4004,1)
+2026-10-29 06:55:23.042 Versao Layout 4.00
+Status Codigo: 100
+Status Descricao: Autorizado o uso da NF-e
+chNFe: 74508503354955734463985207479664900016549648
+2026-10-29 06:55:23.049 Retorno:{"RET": 0, "MEN": "Venda gerada com sucesso", "OBJ": {"id_venda": "90004"}}
+2026-10-29 06:58:36.007 Funcao:GERAR_VENDA_COMPLETA    -Pacote:{"CPF_FUNCIONARIO": "22301423727", "PLACA": "", "IDENTIFICADOR": "ID5", "PAGAMENTOS": [{"TIPO": "CARTAO", "TIPO_CARTAO": "C", "BANDEIRAERP": "VISA", "VALOR": "246.33", "NSU": "702326", "AUTORIZACAO": "5919"}], "ABASTECIMENTOS": [{"CODIGO": "1005"}], "PRODUTOS": []}    -Token:{}
+2026-10-29 06:58:36.014 SQL-UPDATE: UPDATE abastecimentos SET  total = 246.33,qtdecbc = 40.85,pu = 6.03,bomba = '003',codpro = '00001',idfrentista = '00117',turno = '1º TURNO',encerrante = 78838 WHERE controle = 1005
+2026-10-29 06:58:36.021 SQL-UPDATE: UPDATE abastecimentos SET  total = 246.33,qtdecbc = 40.85,pu = 6.03,bomba = '003',codpro = '00001',idfrentista = '00117',turno = '1º TURNO',encerrante = 74895 WHERE controle = 1005
+2026-10-29 06:58:36.028 SQL-UPDATE: UPDATE pedido SET valortotal = 246.33,cupom = '4005',turno = '1º TURNO',vendedor = '00117' WHERE id = 5
+2026-10-29 06:58:36.035 SQL-INSERT: INSERT INTO nfce (numero,serie) VALUES (4005,1)
+2026-10-29 06:58:36.042 Versao Layout 4.00
+Status Codigo: 100
+Status Descricao: Autorizado o uso da NF-e
+chNFe: 61369859405480773849958269527190925046514375
+2026-10-29 06:58:36.049 Retorno:{"RET": 0, "MEN": "Venda gerada com sucesso", "OBJ": {"id_venda": "90005"}}
+2026-10-29 07:04:27.007 Funcao:GERAR_VENDA_COMPLETA    -Pacote:{"CPF_FUNCIONARIO": "22301423727", "PLACA": "", "IDENTIFICADOR": "ID6", "PAGAMENTOS": [{"TIPO": "CARTAO", "TIPO_CARTAO": "C", "BANDEIRAERP": "MASTERCARD", "VALOR": "193.32", "NSU": "259367", "AUTORIZACAO": "9011"}], "ABASTECIMENTOS": [{"CODIGO": "1006"}], "PRODUTOS": []}    -Token:{}
+2026-10-29 07:04:27.014 SQL-UPDATE: UPDATE abastecimentos SET  total = 193.32,qtdecbc = 32.06,pu = 6.03,bomba = '002',codpro = '00001',idfrentista = '00117',turno = '1º TURNO',encerrante = 65272 WHERE controle = 1006
+2026-10-29 07:04:27.021 SQL-UPDATE: UPDATE abastecimentos SET  total = 193.32,qtdecbc = 32.06,pu = 6.03,bomba = '002',codpro = '00001',idfrentista = '00117',turno = '1º TURNO',encerrante = 15138 WHERE controle = 1006
+2026-10-29 07:04:27.028 SQL-UPDATE: UPDATE pedido SET valortotal = 193.32,cupom = '4006',turno = '1º TURNO',vendedor = '00117' WHERE id = 6
+2026-10-29 07:04:27.035 SQL-INSERT: INSERT INTO nfce (numero,serie) VALUES (4006,1)
+2026-10-29 07:04:27.042 Versao Layout 4.00
+Status Codigo: 100
+Status Descricao: Autorizado o uso da NF-e
+chNFe: 65974686135505236220573436166342810793006066
+2026-10-29 07:04:27.049 Retorno:{"RET": 0, "MEN": "Venda gerada com sucesso", "OBJ": {"id_venda": "90006"}}
+2026-10-29 07:08:01.007 Funcao:GERAR_VENDA_COMPLETA    -Pacote:{"CPF_FUNCIONARIO": "98765432100", "PLACA": "ABC1D23", "IDENTIFICADOR": "ID7", "PAGAMENTOS": [{"TIPO": "CARTAO", "TIPO_CARTAO": "C", "BANDEIRAERP": "VISA", "VALOR": "226.72", "NSU": "383051", "AUTORIZACAO": "8767"}], "ABASTECIMENTOS": [{"CODIGO": "1007"}], "PRODUTOS": []}    -Token:{}
+2026-10-29 07:08:01.014 SQL-UPDATE: UPDATE abastecimentos SET  total = 216.72,qtdecbc = 35.94,pu = 6.03,bomba = '006',codpro = '00001',idfrentista = '00105',turno = '1º TURNO',encerrante = 18519 WHERE controle = 1007
+2026-10-29 07:08:01.021 SQL-UPDATE: UPDATE abastecimentos SET  total = 216.72,qtdecbc = 35.94,pu = 6.03,bomba = '006',codpro = '00001',idfrentista = '00105',turno = '1º TURNO',encerrante = 17952 WHERE controle = 1007
+2026-10-29 07:08:01.028 SQL-UPDATE: UPDATE pedido SET valortotal = 216.72,cupom = '4007',turno = '1º TURNO',vendedor = '00105' WHERE id = 7
+2026-10-29 07:08:01.035 SQL-INSERT: INSERT INTO nfce (numero,serie) VALUES (4007,1)
+2026-10-29 07:08:01.042 Versao Layout 4.00
+Status Codigo: 100
+Status Descricao: Autorizado o uso da NF-e
+chNFe: 60773683611968915974881392596372412929116427
+2026-10-29 07:08:01.049 Retorno:{"RET": 0, "MEN": "Venda gerada com sucesso", "OBJ": {"id_venda": "90007"}}
+2026-10-29 07:11:58.007 Funcao:GERAR_VENDA_COMPLETA    -Pacote:{"CPF_FUNCIONARIO": "98765432100", "PLACA": "", "IDENTIFICADOR": "ID8", "PAGAMENTOS": [{"TIPO": "CARTAO", "TIPO_CARTAO": "C", "BANDEIRAERP": "MASTERCARD", "VALOR": "54.63", "NSU": "276211", "AUTORIZACAO": "2918"}], "ABASTECIMENTOS": [{"CODIGO": "1008"}], "PRODUTOS": []}    -Token:{}
+2026-10-29 07:11:58.014 SQL-UPDATE: UPDATE abastecimentos SET  total = 54.63,qtdecbc = 9.06,pu = 6.03,bomba = '006',codpro = '00001',idfrentista = '00105',turno = '1º TURNO',encerrante = 74709 WHERE controle = 1008
+2026-10-29 07:11:58.021 SQL-UPDATE: UPDATE abastecimentos SET  total = 54.63,qtdecbc = 9.06,pu = 6.03,bomba = '006',codpro = '00001',idfrentista = '00105',turno = '1º TURNO',encerrante = 17727 WHERE controle = 1008
+2026-10-29 07:11:58.028 SQL-UPDATE: UPDATE pedido SET valortotal = 54.63,cupom = '4008',turno = '1º TURNO',vendedor = '00105' WHERE id = 8
+2026-10-29 07:11:58.035 SQL-INSERT: INSERT INTO nfce (numero,serie) VALUES (4008,1)
+2026-10-29 07:11:58.042 Versao Layout 4.00
+Status Codigo: 100
+Status Descricao: Autorizado o uso da NF-e
+chNFe: 81655792829661598271751749060346429556068412
+2026-10-29 07:11:58.049 Retorno:{"RET": 0, "MEN": "Venda gerada com sucesso", "OBJ": {"id_venda": "90008"}}
+2026-10-29 07:17:19.007 Funcao:GERAR_VENDA_COMPLETA    -Pacote:{"CPF_FUNCIONARIO": "11122233344", "PLACA": "QWE4R56", "IDENTIFICADOR": "ID9", "PAGAMENTOS": [{"TIPO": "CARTAO", "TIPO_CARTAO": "C", "BANDEIRAERP": "MASTERCARD", "VALOR": "280.46", "NSU": "840710", "AUTORIZACAO": "7804"}], "ABASTECIMENTOS": [{"CODIGO": "1009"}], "PRODUTOS": []}    -Token:{}
+2026-10-29 07:17:19.014 SQL-UPDATE: UPDATE abastecimentos SET  total = 280.46,qtdecbc = 46.51,pu = 6.03,bomba = '003',codpro = '00001',idfrentista = '00092',turno = '1º TURNO',encerrante = 57024 WHERE controle = 1009
+2026-10-29 07:17:19.021 SQL-UPDATE: UPDATE abastecimentos SET  total = 280.46,qtdecbc = 46.51,pu = 6.03,bomba = '003',codpro = '00001',idfrentista = '00092',turno = '1º TURNO',encerrante = 59865 WHERE controle = 1009
+2026-10-29 07:17:19.028 SQL-UPDATE: UPDATE pedido SET valortotal = 280.46,cupom = '4009',turno = '1º TURNO',vendedor = '00092' WHERE id = 9
+2026-10-29 07:17:19.035 SQL-INSERT: INSERT INTO nfce (numero,serie) VALUES (4009,1)
+2026-10-29 07:17:19.042 Versao Layout 4.00
+Status Codigo: 100
+Status Descricao: Autorizado o uso da NF-e
+chNFe: 41438035553320337805711844459631199872999261
+2026-10-29 07:17:19.049 Retorno:{"RET": 0, "MEN": "Venda gerada com sucesso", "OBJ": {"id_venda": "90009"}}
+2026-10-29 07:17:19.056 conexao_banco ok
+2026-10-29 07:19:16.007 Funcao:GERAR_VENDA_COMPLETA    -Pacote:{"CPF_FUNCIONARIO": "22301423727", "PLACA": "QWE4R56", "IDENTIFICADOR": "ID10", "PAGAMENTOS": [{"TIPO": "CARTAO", "TIPO_CARTAO": "C", "BANDEIRAERP": "VISA", "VALOR": "51.68", "NSU": "375509", "AUTORIZACAO": "5619"}], "ABASTECIMENTOS": [{"CODIGO": "1010"}], "PRODUTOS": []}    -Token:{}
+2026-10-29 07:19:16.014 SQL-UPDATE: UPDATE abastecimentos SET  total = 51.68,qtdecbc = 8.57,pu = 6.03,bomba = '004',codpro = '00001',idfrentista = '00117',turno = '1º TURNO',encerrante = 10536 WHERE controle = 1010
+2026-10-29 07:19:16.021 SQL-UPDATE: UPDATE abastecimentos SET  total = 51.68,qtdecbc = 8.57,pu = 6.03,bomba = '004',codpro = '00001',idfrentista = '00117',turno = '1º TURNO',encerrante = 29094 WHERE controle = 1010
+2026-10-29 07:19:16.028 SQL-UPDATE: UPDATE pedido SET valortotal = 51.68,cupom = '4010',turno = '1º TURNO',vendedor = '00117' WHERE id = 10
+2026-10-29 07:19:16.035 SQL-INSERT: INSERT INTO nfce (numero,serie) VALUES (4010,1)
+2026-10-29 07:19:16.042 Versao Layout 4.00
+Status Codigo: 100
+Status Descricao: Autorizado o uso da NF-e
+chNFe: 80313361807068119115122794637881963444989640
+2026-10-29 07:19:16.049 Retorno:{"RET": 0, "MEN": "Venda gerada com sucesso", "OBJ": {"id_venda": "90010"}}
+2026-10-29 07:20:49.007 Funcao:GERAR_VENDA_COMPLETA    -Pacote:{"CPF_FUNCIONARIO": "11122233344", "PLACA": "ABC1D23", "IDENTIFICADOR": "ID11", "PAGAMENTOS": [{"TIPO": "CARTAO", "TIPO_CARTAO": "C", "BANDEIRAERP": "VISA", "VALOR": "65.91", "NSU": "562030", "AUTORIZACAO": "3659"}], "ABASTECIMENTOS": [{"CODIGO": "1011"}], "PRODUTOS": []}    -Token:{}
+2026-10-29 07:20:49.014 SQL-UPDATE: UPDATE abastecimentos SET  total = 65.91,qtdecbc = 10.93,pu = 6.03,bomba = '007',codpro = '00001',idfrentista = '00092',turno = '1º TURNO',encerrante = 24408 WHERE controle = 1011
+2026-10-29 07:20:49.021 SQL-UPDATE: UPDATE abastecimentos SET  total = 65.91,qtdecbc = 10.93,pu = 6.03,bomba = '007',codpro = '00001',idfrentista = '00092',turno = '1º TURNO',encerrante = 54571 WHERE controle = 1011
+2026-10-29 07:20:49.028 SQL-UPDATE: UPDATE pedido SET valortotal = 65.91,cupom = '4011',turno = '1º TURNO',vendedor = '00092' WHERE id = 11
+2026-10-29 07:20:49.035 SQL-INSERT: INSERT INTO nfce (numero,serie) VALUES (4011,1)
+2026-10-29 07:20:49.042 Versao Layout 4.00
+Status Codigo: 100
+Status Descricao: Autorizado o uso da NF-e
+chNFe: 74870392210869159932867819854919769389616255
+2026-10-29 07:20:49.049 Retorno:{"RET": 0, "MEN": "Venda gerada com sucesso", "OBJ": {"id_venda": "90011"}}
+2026-10-29 07:26:43.007 Funcao:GERAR_VENDA_COMPLETA    -Pacote:{"CPF_FUNCIONARIO": "22301423727", "PLACA": "QWE4R56", "IDENTIFICADOR": "ID12", "PAGAMENTOS": [{"TIPO": "CARTAO", "TIPO_CARTAO": "C", "BANDEIRAERP": "MASTERCARD", "VALOR": "296.01", "NSU": "255766", "AUTORIZACAO": "5132"}], "ABASTECIMENTOS": [{"CODIGO": "1012"}], "PRODUTOS": []}    -Token:{}
+2026-10-29 07:26:43.014 SQL-UPDATE: UPDATE abastecimentos SET  total = 296.01,qtdecbc = 49.09,pu = 6.03,bomba = '002',codpro = '00001',idfrentista = '00117',turno = '1º TURNO',encerrante = 55533 WHERE controle = 1012
+2026-10-29 07:26:43.021 SQL-UPDATE: UPDATE abastecimentos SET  total = 296.01,qtdecbc = 49.09,pu = 6.03,bomba = '002',codpro = '00001',idfrentista = '00117',turno = '1º TURNO',encerrante = 88941 WHERE controle = 1012
+2026-10-29 07:26:43.028 SQL-UPDATE: UPDATE pedido SET valortotal = 296.01,cupom = '4012',turno = '1º TURNO',vendedor = '00117' WHERE id = 12
+2026-10-29 07:26:43.035 SQL-INSERT: INSERT INTO nfce (numero,serie) VALUES (4012,1)
+2026-10-29 07:26:43.042 Versao Layout 4.00
+Status Codigo: 100
+Status Descricao: Autorizado o uso da NF-e
+chNFe: 95705376912538971023040409593422511609087780
+2026-10-29 07:26:43.049 Retorno:{"RET": 1, "MEN": "Abastecimento 123456 nao encontrado", "OBJ": {"id_venda": "90012"}}
+2026-10-29 07:31:30.007 Funcao:GERAR_VENDA_COMPLETA    -Pacote:{"CPF_FUNCIONARIO": "11122233344", "PLACA": "XYZ9K88", "IDENTIFICADOR": "ID13", "PAGAMENTOS": [{"TIPO": "CARTAO", "TIPO_CARTAO": "C", "BANDEIRAERP": "MASTERCARD", "VALOR": "89.06", "NSU": "601871", "AUTORIZACAO": "3645"}], "ABASTECIMENTOS": [{"CODIGO": "1013"}], "PRODUTOS": []}    -Token:{}
+2026-10-29 07:31:30.014 SQL-UPDATE: UPDATE abastecimentos SET  total = 89.06,qtdecbc = 14.77,pu = 6.03,bomba = '002',codpro = '00001',idfrentista = '00092',turno = '1º TURNO',encerrante = 77676 WHERE controle = 1013
+2026-10-29 07:31:30.021 SQL-UPDATE: UPDATE abastecimentos SET  total = 89.06,qtdecbc = 14.77,pu = 6.03,bomba = '002',codpro = '00001',idfrentista = '00092',turno = '1º TURNO',encerrante = 13027 WHERE controle = 1013
+2026-10-29 07:31:30.028 SQL-UPDATE: UPDATE pedido SET valortotal = 89.06,cupom = '4013',turno = '1º TURNO',vendedor = '00092' WHERE id = 13
+2026-10-29 07:31:30.035 SQL-INSERT: INSERT INTO nfce (numero,serie) VALUES (4013,1)
+2026-10-29 07:31:30.042 Versao Layout 4.00
+Status Codigo: 100
+Status Descricao: Autorizado o uso da NF-e
+chNFe: 74538814031636819032178172183714574381938806
+2026-10-29 07:31:30.049 Retorno:{"RET": 0, "MEN": "Venda gerada com sucesso", "OBJ": {"id_venda": "90013"}}
+2026-10-29 07:33:25.007 Funcao:GERAR_VENDA_COMPLETA    -Pacote:{"CPF_FUNCIONARIO": "98765432100", "PLACA": "XYZ9K88", "IDENTIFICADOR": "ID14", "PAGAMENTOS": [{"TIPO": "CARTAO", "TIPO_CARTAO": "C", "BANDEIRAERP": "VISA", "VALOR": "263.09", "NSU": "830015", "AUTORIZACAO": "5278"}], "ABASTECIMENTOS": [{"CODIGO": "1014"}], "PRODUTOS": []}    -Token:{}
+2026-10-29 07:33:25.014 SQL-UPDATE: UPDATE abastecimentos SET  total = 263.09,qtdecbc = 43.63,pu = 6.03,bomba = '001',codpro = '00001',idfrentista = '00105',turno = '1º TURNO',encerrante = 77947 WHERE controle = 1014
+2026-10-29 07:33:25.021 SQL-UPDATE: UPDATE abastecimentos SET  total = 263.09,qtdecbc = 43.63,pu = 6.03,bomba = '001',codpro = '00001',idfrentista = '00105',turno = '1º TURNO',encerrante = 58064 WHERE controle = 1014
+2026-10-29 07:33:25.028 SQL-UPDATE: UPDATE pedido SET valortotal = 263.09,cupom = '4014',turno = '1º TURNO',vendedor = '00105' WHERE id = 14
+2026-10-29 07:33:25.035 SQL-INSERT: INSERT INTO nfce (numero,serie) VALUES (4014,1)
+2026-10-29 07:33:25.042 Versao Layout 4.00
+Status Codigo: 100
+Status Descricao: Autorizado o uso da NF-e
+chNFe: 49747625109793852497565942887941421442245076
+2026-10-29 07:33:25.049 Retorno:{"RET": 0, "MEN": "Venda gerada com sucesso", "OBJ": {"id_venda": "90014"}}
+2026-10-29 07:38:37.007 Funcao:GERAR_VENDA_COMPLETA    -Pacote:{"CPF_FUNCIONARIO": "98765432100", "PLACA": "QWE4R56", "IDENTIFICADOR": "ID15", "PAGAMENTOS": [{"TIPO": "CARTAO", "TIPO_CARTAO": "C", "BANDEIRAERP": "VISA", "VALOR": "228.60", "NSU": "945234", "AUTORIZACAO": "4922"}], "ABASTECIMENTOS": [{"CODIGO": "1015"}], "PRODUTOS": []}    -Token:{}
+2026-10-29 07:38:37.014 SQL-UPDATE: UPDATE abastecimentos SET  total = 228.6,qtdecbc = 37.91,pu = 6.03,bomba = '006',codpro = '00001',idfrentista = '00105',turno = '1º TURNO',encerrante = 62518 WHERE controle = 1015
+2026-10-29 07:38:37.021 SQL-UPDATE: UPDATE abastecimentos SET  total = 228.6,qtdecbc = 37.91,pu = 6.03,bomba = '006',codpro = '00001',idfrentista = '00105',turno = '1º TURNO',encerrante = 39719 WHERE controle = 1015
+2026-10-29 07:38:37.028 SQL-UPDATE: UPDATE pedido SET valortotal = 228.6,cupom = '4015',turno = '1º TURNO',vendedor = '00105' WHERE id = 15
+2026-10-29 07:38:37.035 SQL-INSERT: INSERT INTO nfce (numero,serie) VALUES (4015,1)
+2026-10-29 07:38:37.042 Versao Layout 4.00
+Status Codigo: 100
+Status Descricao: Autorizado o uso da NF-e
+chNFe: 59849934203991200182479942471000781295926838
+2026-10-29 07:38:37.049 Retorno:{"RET": 0, "MEN": "Venda gerada com sucesso", "OBJ": {"id_venda": "90015"}}
+2026-10-29 07:43:18.007 Funcao:GERAR_VENDA_COMPLETA    -Pacote:{"CPF_FUNCIONARIO": "11122233344", "PLACA": "XYZ9K88", "IDENTIFICADOR": "ID16", "PAGAMENTOS": [{"TIPO": "CARTAO", "TIPO_CARTAO": "C", "BANDEIRAERP": "MASTERCARD", "VALOR": "244.52", "NSU": "947842", "AUTORIZACAO": "6726"}], "ABASTECIMENTOS": [{"CODIGO": "1016"}], "PRODUTOS": []}    -Token:{}
+2026-10-29 07:43:18.014 SQL-UPDATE: UPDATE abastecimentos SET  total = 244.52,qtdecbc = 40.55,pu = 6.03,bomba = '004',codpro = '00001',idfrentista = '00092',turno = '1º TURNO',encerrante = 57793 WHERE controle = 1016
+2026-10-29 07:43:18.021 SQL-UPDATE: UPDATE abastecimentos SET  total = 244.52,qtdecbc = 40.55,pu = 6.03,bomba = '004',codpro = '00001',idfrentista = '00092',turno = '1º TURNO',encerrante = 20556 WHERE controle = 1016
+2026-10-29 07:43:18.028 SQL-UPDATE: UPDATE pedido SET valortotal = 244.52,cupom = '4016',turno = '1º TURNO',vendedor = '00092' WHERE id = 16
+2026-10-29 07:43:18.035 SQL-INSERT: INSERT INTO nfce (numero,serie) VALUES (4016,1)
+2026-10-29 07:43:18.042 Versao Layout 4.00
+Status Codigo: 100
+Status Descricao: Autorizado o uso da NF-e
+chNFe: 45093480460486650308917243894481857484437504
+2026-10-29 07:43:18.049 Retorno:{"RET": 0, "MEN": "Venda gerada com sucesso", "OBJ": {"id_venda": "90016"}}
+2026-10-29 07:46:50.007 Funcao:GERAR_VENDA_COMPLETA    -Pacote:{"CPF_FUNCIONARIO": "22301423727", "PLACA": "QWE4R56", "IDENTIFICADOR": "ID17", "PAGAMENTOS": [{"TIPO": "CARTAO", "TIPO_CARTAO": "C", "BANDEIRAERP": "VISA", "VALOR": "225.10", "NSU": "602764", "AUTORIZACAO": "6636"}], "ABASTECIMENTOS": [{"CODIGO": "1017"}], "PRODUTOS": []}    -Token:{}
+2026-10-29 07:46:50.014 SQL-UPDATE: UPDATE abastecimentos SET  total = 225.1,qtdecbc = 37.33,pu = 6.03,bomba = '008',codpro = '00001',idfrentista = '00117',turno = '1º TURNO',encerrante = 21112 WHERE controle = 1017
+2026-10-29 07:46:50.021 SQL-UPDATE: UPDATE abastecimentos SET  total = 225.1,qtdecbc = 37.33,pu = 6.03,bomba = '008',codpro = '00001',idfrentista = '00117',turno = '1º TURNO',encerrante = 25716 WHERE controle = 1017
+2026-10-29 07:46:50.028 SQL-UPDATE: UPDATE pedido SET valortotal = 225.1,cupom = '4017',turno = '1º TURNO',vendedor = '00117' WHERE id = 17
+2026-10-29 07:46:50.035 SQL-INSERT: INSERT INTO nfce (numero,serie) VALUES (4017,1)
+2026-10-29 07:46:50.042 Versao Layout 4.00
+Status Codigo: 100
+Status Descricao: Autorizado o uso da NF-e
+chNFe: 87414639504674710456036420865919766336280737
+2026-10-29 07:46:50.049 Retorno:{"RET": 0, "MEN": "Venda gerada com sucesso", "OBJ": {"id_venda": "90017"}}
+2026-10-29 07:52:55.007 Funcao:GERAR_VENDA_COMPLETA    -Pacote:{"CPF_FUNCIONARIO": "11122233344", "PLACA": "", "IDENTIFICADOR": "ID18", "PAGAMENTOS": [{"TIPO": "CARTAO", "TIPO_CARTAO": "C", "BANDEIRAERP": "MASTERCARD", "VALOR": "275.21", "NSU": "520884", "AUTORIZACAO": "2391"}], "ABASTECIMENTOS": [{"CODIGO": "1018"}], "PRODUTOS": []}    -Token:{}
+2026-10-29 07:52:55.014 SQL-UPDATE: UPDATE abastecimentos SET  total = 275.21,qtdecbc = 45.64,pu = 6.03,bomba = '002',codpro = '00001',idfrentista = '00092',turno = '1º TURNO',encerrante = 30821 WHERE controle = 1018
+2026-10-29 07:52:55.021 SQL-UPDATE: UPDATE abastecimentos SET  total = 275.21,qtdecbc = 45.64,pu = 6.03,bomba = '002',codpro = '00001',idfrentista = '00092',turno = '1º TURNO',encerrante = 32282 WHERE controle = 1018
+2026-10-29 07:52:55.028 SQL-UPDATE: UPDATE pedido SET valortotal = 275.21,cupom = '4018',turno = '1º TURNO',vendedor = '00092' WHERE id = 18
+2026-10-29 07:52:55.035 SQL-INSERT: INSERT INTO nfce (numero,serie) VALUES (4018,1)
+2026-10-29 07:52:55.042 Versao Layout 4.00
+Status Codigo: 100
+Status Descricao: Autorizado o uso da NF-e
+chNFe: 36078442930699036418763008126569322777961225
+2026-10-29 07:52:55.049 Retorno:{"RET": 0, "MEN": "Venda gerada com sucesso", "OBJ": {"id_venda": "90018"}}
+2026-10-29 07:52:55.056 conexao_banco ok
+2026-10-29 07:58:48.007 Funcao:GERAR_VENDA_COMPLETA    -Pacote:{"CPF_FUNCIONARIO": "98765432100", "PLACA": "XYZ9K88", "IDENTIFICADOR": "ID19", "PAGAMENTOS": [{"TIPO": "CARTAO", "TIPO_CARTAO": "C", "BANDEIRAERP": "VISA", "VALOR": "234.51", "NSU": "675311", "AUTORIZACAO": "9983"}], "ABASTECIMENTOS": [{"CODIGO": "1019"}], "PRODUTOS": []}    -Token:{}
+2026-10-29 07:58:48.014 SQL-UPDATE: UPDATE abastecimentos SET  total = 234.51,qtdecbc = 38.89,pu = 6.03,bomba = '008',codpro = '00001',idfrentista = '00105',turno = '1º TURNO',encerrante = 27168 WHERE controle = 1019
+2026-10-29 07:58:48.021 SQL-UPDATE: UPDATE abastecimentos SET  total = 234.51,qtdecbc = 38.89,pu = 6.03,bomba = '008',codpro = '00001',idfrentista = '00105',turno = '1º TURNO',encerrante = 12804 WHERE controle = 1019
+2026-10-29 07:58:48.028 SQL-UPDATE: UPDATE pedido SET valortotal = 234.51,cupom = '4019',turno = '1º TURNO',vendedor = '00105' WHERE id = 19
+2026-10-29 07:58:48.035 SQL-INSERT: INSERT INTO nfce (numero,serie) VALUES (4019,1)
+2026-10-29 07:58:48.042 Versao Layout 4.00
+Status Codigo: 100
+Status Descricao: Autorizado o uso da NF-e
+chNFe: 34843312457856013291463232453618872139859193
+2026-10-29 07:58:48.049 Retorno:{"RET": 0, "MEN": "Venda gerada com sucesso", "OBJ": {"id_venda": "90019"}}
+2026-10-29 08:03:10.007 Funcao:GERAR_VENDA_COMPLETA    -Pacote:{"CPF_FUNCIONARIO": "22301423727", "PLACA": "", "IDENTIFICADOR": "ID20", "PAGAMENTOS": [{"TIPO": "CARTAO", "TIPO_CARTAO": "C", "BANDEIRAERP": "MASTERCARD", "VALOR": "56.20", "NSU": "625506", "AUTORIZACAO": "4940"}], "ABASTECIMENTOS": [{"CODIGO": "1020"}], "PRODUTOS": []}    -Token:{}
+2026-10-29 08:03:10.014 SQL-UPDATE: UPDATE abastecimentos SET  total = 56.2,qtdecbc = 9.32,pu = 6.03,bomba = '004',codpro = '00001',idfrentista = '00117',turno = '1º TURNO',encerrante = 86865 WHERE controle = 1020
+2026-10-29 08:03:10.021 SQL-UPDATE: UPDATE abastecimentos SET  total = 56.2,qtdecbc = 9.32,pu = 6.03,bomba = '004',codpro = '00001',idfrentista = '00117',turno = '1º TURNO',encerrante = 52728 WHERE controle = 1020
+2026-10-29 08:03:10.028 SQL-UPDATE: UPDATE pedido SET valortotal = 56.2,cupom = '4020',turno = '1º TURNO',vendedor = '00117' WHERE id = 20
+2026-10-29 08:03:10.035 SQL-INSERT: INSERT INTO nfce (numero,serie) VALUES (4020,1)
+2026-10-29 08:03:10.042 Versao Layout 4.00
+Status Codigo: 100
+Status Descricao: Autorizado o uso da NF-e
+chNFe: 33384488116656038685290140628027135913999153
+2026-10-29 08:03:10.049 Retorno:{"RET": 0, "MEN": "Venda gerada com sucesso", "OBJ": {"id_venda": "90020"}}
+2026-10-29 08:04:21.007 Funcao:GERAR_VENDA_COMPLETA    -Pacote:{"CPF_FUNCIONARIO": "98765432100", "PLACA": "QWE4R56", "IDENTIFICADOR": "ID21", "PAGAMENTOS": [{"TIPO": "CARTAO", "TIPO_CARTAO": "C", "BANDEIRAERP": "MASTERCARD", "VALOR": "302.65", "NSU": "967318", "AUTORIZACAO": "9219"}], "ABASTECIMENTOS": [{"CODIGO": "1021"}], "PRODUTOS": []}    -Token:{}
+2026-10-29 08:04:21.014 SQL-UPDATE: UPDATE abastecimentos SET  total = 302.65,qtdecbc = 50.19,pu = 6.03,bomba = '006',codpro = '00001',idfrentista = '00105',turno = '1º TURNO',encerrante = 27139 WHERE controle = 1021
+2026-10-29 08:04:21.021 SQL-UPDATE: UPDATE abastecimentos SET  total = 302.65,qtdecbc = 50.19,pu = 6.03,bomba = '006',codpro = '00001',idfrentista = '00105',turno = '1º TURNO',encerrante = 79707 WHERE controle = 1021
+2026-10-29 08:04:21.028 SQL-UPDATE: UPDATE pedido SET valortotal = 302.65,cupom = '4021',turno = '1º TURNO',vendedor = '00105' WHERE id = 21
+2026-10-29 08:04:21.035 SQL-INSERT: INSERT INTO nfce (numero,serie) VALUES (4021,1)
+2026-10-29 08:04:21.042 Versao Layout 4.00
+Status Codigo: 100
+Status Descricao: Autorizado o uso da NF-e
+chNFe: 10701529038638824096454347216082790140085932
+2026-10-29 08:04:21.049 Retorno:{"RET": 0, "MEN": "Venda gerada com sucesso", "OBJ": {"id_venda": "90021"}}
+2026-10-29 08:06:17.007 Funcao:GERAR_VENDA_COMPLETA    -Pacote:{"CPF_FUNCIONARIO": "22301423727", "PLACA": "ABC1D23", "IDENTIFICADOR": "ID22", "PAGAMENTOS": [{"TIPO": "CARTAO", "TIPO_CARTAO": "C", "BANDEIRAERP": "VISA", "VALOR": "182.41", "NSU": "441817", "AUTORIZACAO": "9492"}], "ABASTECIMENTOS": [{"CODIGO": "1022"}], "PRODUTOS": []}    -Token:{}
+2026-10-29 08:06:17.014 SQL-UPDATE: UPDATE abastecimentos SET  total = 182.41,qtdecbc = 30.25,pu = 6.03,bomba = '003',codpro = '00001',idfrentista = '00117',turno = '1º TURNO',encerrante = 79563 WHERE controle = 1022
+2026-10-29 08:06:17.021 SQL-UPDATE: UPDATE abastecimentos SET  total = 182.41,qtdecbc = 30.25,pu = 6.03,bomba = '003',codpro = '00001',idfrentista = '00117',turno = '1º TURNO',encerrante = 82802 WHERE controle = 1022
+2026-10-29 08:06:17.028 SQL-UPDATE: UPDATE pedido SET valortotal = 182.41,cupom = '4022',turno = '1º TURNO',vendedor = '00117' WHERE id = 22
+2026-10-29 08:06:17.035 SQL-INSERT: INSERT INTO nfce (numero,serie) VALUES (4022,1)
+2026-10-29 08:06:17.042 Versao Layout 4.00
+Status Codigo: 100
+Status Descricao: Autorizado o uso da NF-e
+chNFe: 59403620257153866972259601004693875231527263
+2026-10-29 08:06:17.049 Retorno:{"RET": 0, "MEN": "Venda gerada com sucesso", "OBJ": {"id_venda": "90022"}}
+2026-10-29 08:07:18.007 Funcao:GERAR_VENDA_COMPLETA    -Pacote:{"CPF_FUNCIONARIO": "22301423727", "PLACA": "", "IDENTIFICADOR": "ID23", "PAGAMENTOS": [{"TIPO": "CARTAO", "TIPO_CARTAO": "C", "BANDEIRAERP": "MASTERCARD", "VALOR": "212.43", "NSU": "742282", "AUTORIZACAO": "9282"}], "ABASTECIMENTOS": [{"CODIGO": "1023"}], "PRODUTOS": []}    -Token:{}
+2026-10-29 08:07:18.014 SQL-UPDATE: UPDATE abastecimentos SET  total = 207.43,qtdecbc = 34.4,pu = 6.03,bomba = '008',codpro = '00001',idfrentista = '00117',turno = '1º TURNO',encerrante = 89447 WHERE controle = 1023
+2026-10-29 08:07:18.021 SQL-UPDATE: UPDATE abastecimentos SET  total = 207.43,qtdecbc = 34.4,pu = 6.03,bomba = '008',codpro = '00001',idfrentista = '00117',turno = '1º TURNO',encerrante = 77130 WHERE controle = 1023
+2026-10-29 08:07:18.028 SQL-UPDATE: UPDATE pedido SET valortotal = 207.43,cupom = '4023',turno = '1º TURNO',vendedor = '00117' WHERE id = 23
+2026-10-29 08:07:18.035 SQL-INSERT: INSERT INTO nfce (numero,serie) VALUES (4023,1)
+2026-10-29 08:07:18.042 Versao Layout 4.00
+Status Codigo: 100
+Status Descricao: Autorizado o uso da NF-e
+chNFe: 89841758434875288924153401464419919480985186
+2026-10-29 08:07:18.049 Retorno:{"RET": 0, "MEN": "Venda gerada com sucesso", "OBJ": {"id_venda": "90023"}}
+2026-10-29 08:09:08.007 Funcao:GERAR_VENDA_COMPLETA    -Pacote:{"CPF_FUNCIONARIO": "11122233344", "PLACA": "XYZ9K88", "IDENTIFICADOR": "ID24", "PAGAMENTOS": [{"TIPO": "CARTAO", "TIPO_CARTAO": "C", "BANDEIRAERP": "VISA", "VALOR": "159.43", "NSU": "803757", "AUTORIZACAO": "4942"}], "ABASTECIMENTOS": [{"CODIGO": "1024"}], "PRODUTOS": []}    -Token:{}
+2026-10-29 08:09:08.014 SQL-UPDATE: UPDATE abastecimentos SET  total = 159.43,qtdecbc = 26.44,pu = 6.03,bomba = '002',codpro = '00001',idfrentista = '00092',turno = '1º TURNO',encerrante = 66143 WHERE controle = 1024
+2026-10-29 08:09:08.021 SQL-UPDATE: UPDATE abastecimentos SET  total = 159.43,qtdecbc = 26.44,pu = 6.03,bomba = '002',codpro = '00001',idfrentista = '00092',turno = '1º TURNO',encerrante = 19584 WHERE controle = 1024
+2026-10-29 08:09:08.028 SQL-UPDATE: UPDATE pedido SET valortotal = 159.43,cupom = '4024',turno = '1º TURNO',vendedor = '00092' WHERE id = 24
+2026-10-29 08:09:08.035 SQL-INSERT: INSERT INTO nfce (numero,serie) VALUES (4024,1)
+2026-10-29 08:09:08.042 Versao Layout 4.00
+Status Codigo: 100
+Status Descricao: Autorizado o uso da NF-e
+chNFe: 31828019468114779921238606626095504513226414
+2026-10-29 08:09:08.049 Retorno:{"RET": 0, "MEN": "Venda gerada com sucesso", "OBJ": {"id_venda": "90024"}}
+2026-10-29 08:11:07.007 Funcao:GERAR_VENDA_COMPLETA    -Pacote:{"CPF_FUNCIONARIO": "98765432100", "PLACA": "", "IDENTIFICADOR": "ID25", "PAGAMENTOS": [{"TIPO": "CARTAO", "TIPO_CARTAO": "C", "BANDEIRAERP": "MASTERCARD", "VALOR": "88.76", "NSU": "330254", "AUTORIZACAO": "2542"}], "ABASTECIMENTOS": [{"CODIGO": "1025"}], "PRODUTOS": []}    -Token:{}
+2026-10-29 08:11:07.014 SQL-UPDATE: UPDATE abastecimentos SET  total = 88.76,qtdecbc = 14.72,pu = 6.03,bomba = '006',codpro = '00001',idfrentista = '00105',turno = '1º TURNO',encerrante = 62200 WHERE controle = 1025
+2026-10-29 08:11:07.021 SQL-UPDATE: UPDATE abastecimentos SET  total = 88.76,qtdecbc = 14.72,pu = 6.03,bomba = '006',codpro = '00001',idfrentista = '00105',turno = '1º TURNO',encerrante = 73866 WHERE controle = 1025
+2026-10-29 08:11:07.028 SQL-UPDATE: UPDATE pedido SET valortotal = 88.76,cupom = '4025',turno = '1º TURNO',vendedor = '00105' WHERE id = 25
+2026-10-29 08:11:07.035 SQL-INSERT: INSERT INTO nfce (numero,serie) VALUES (4025,1)
+2026-10-29 08:11:07.042 Versao Layout 4.00
+Status Codigo: 100
+Status Descricao: Autorizado o uso da NF-e
+chNFe: 49911661800033563341756365507818259141685669
+2026-10-29 08:11:07.049 Retorno:{"RET": 0, "MEN": "Venda gerada com sucesso", "OBJ": {"id_venda": "90025"}}
+2026-10-29 08:13:09.007 Funcao:GERAR_VENDA_COMPLETA    -Pacote:{"CPF_FUNCIONARIO": "98765432100", "PLACA": "", "IDENTIFICADOR": "ID26", "PAGAMENTOS": [{"TIPO": "CARTAO", "TIPO_CARTAO": "C", "BANDEIRAERP": "MASTERCARD", "VALOR": "329.96", "NSU": "541740", "AUTORIZACAO": "4207"}], "ABASTECIMENTOS": [{"CODIGO": "1026"}], "PRODUTOS": []}    -Token:{}
+2026-10-29 08:13:09.014 SQL-UPDATE: UPDATE abastecimentos SET  total = 329.96,qtdecbc = 54.72,pu = 6.03,bomba = '007',codpro = '00001',idfrentista = '00105',turno = '1º TURNO',encerrante = 56742 WHERE controle = 1026
+2026-10-29 08:13:09.021 SQL-UPDATE: UPDATE abastecimentos SET  total = 329.96,qtdecbc = 54.72,pu = 6.03,bomba = '007',codpro = '00001',idfrentista = '00105',turno = '1º TURNO',encerrante = 51749 WHERE controle = 1026
+2026-10-29 08:13:09.028 SQL-UPDATE: UPDATE pedido SET valortotal = 329.96,cupom = '4026',turno = '1º TURNO',vendedor = '00105' WHERE id = 26
+2026-10-29 08:13:09.035 SQL-INSERT: INSERT INTO nfce (numero,serie) VALUES (4026,1)
+2026-10-29 08:13:09.042 Versao Layout 4.00
+Status Codigo: 100
+Status Descricao: Autorizado o uso da NF-e
+chNFe: 70297361483354161972360139659417033880766238
+2026-10-29 08:13:09.049 Retorno:{"RET": 0, "MEN": "Venda gerada com sucesso", "OBJ": {"id_venda": "90026"}}
+2026-10-29 08:18:32.007 Funcao:GERAR_VENDA_COMPLETA    -Pacote:{"CPF_FUNCIONARIO": "11122233344", "PLACA": "", "IDENTIFICADOR": "ID27", "PAGAMENTOS": [{"TIPO": "CARTAO", "TIPO_CARTAO": "C", "BANDEIRAERP": "MASTERCARD", "VALOR": "247.53", "NSU": "642568", "AUTORIZACAO": "5840"}], "ABASTECIMENTOS": [{"CODIGO": "1027"}], "PRODUTOS": []}    -Token:{}
+2026-10-29 08:18:32.014 SQL-UPDATE: UPDATE abastecimentos SET  total = 247.53,qtdecbc = 41.05,pu = 6.03,bomba = '008',codpro = '00001',idfrentista = '00092',turno = '1º TURNO',encerrante = 77143 WHERE controle = 1027
+2026-10-29 08:18:32.021 SQL-UPDATE: UPDATE abastecimentos SET  total = 247.53,qtdecbc = 41.05,pu = 6.03,bomba = '008',codpro = '00001',idfrentista = '00092',turno = '1º TURNO',encerrante = 18426 WHERE controle = 1027
+2026-10-29 08:18:32.028 SQL-UPDATE: UPDATE pedido SET valortotal = 247.53,cupom = '4027',turno = '1º TURNO',vendedor = '00092' WHERE id = 27
+2026-10-29 08:18:32.035 SQL-INSERT: INSERT INTO nfce (numero,serie) VALUES (4027,1)
+2026-10-29 08:18:32.042 Versao Layout 4.00
+Status Codigo: 100
+Status Descricao: Autorizado o uso da NF-e
+chNFe: 50775623729449697081926066077305034040917004
+2026-10-29 08:18:32.049 Retorno:{"RET": 0, "MEN": "Venda gerada com sucesso", "OBJ": {"id_venda": "90027"}}
+2026-10-29 08:18:32.056 conexao_banco ok
+2026-10-29 08:20:05.007 Funcao:GERAR_VENDA_COMPLETA    -Pacote:{"CPF_FUNCIONARIO": "22301423727", "PLACA": "", "IDENTIFICADOR": "ID28", "PAGAMENTOS": [{"TIPO": "CARTAO", "TIPO_CARTAO": "C", "BANDEIRAERP": "MASTERCARD", "VALOR": "125.30", "NSU": "892489", "AUTORIZACAO": "3122"}], "ABASTECIMENTOS": [{"CODIGO": "1028"}], "PRODUTOS": []}    -Token:{}
+2026-10-29 08:20:05.014 SQL-UPDATE: UPDATE abastecimentos SET  total = 125.3,qtdecbc = 20.78,pu = 6.03,bomba = '005',codpro = '00001',idfrentista = '00117',turno = '1º TURNO',encerrante = 65345 WHERE controle = 1028
+2026-10-29 08:20:05.021 SQL-UPDATE: UPDATE abastecimentos SET  total = 125.3,qtdecbc = 20.78,pu = 6.03,bomba = '005',codpro = '00001',idfrentista = '00117',turno = '1º TURNO',encerrante = 43896 WHERE controle = 1028
+2026-10-29 08:20:05.028 SQL-UPDATE: UPDATE pedido SET valortotal = 125.3,cupom = '4028',turno = '1º TURNO',vendedor = '00117' WHERE id = 28
+2026-10-29 08:20:05.035 SQL-INSERT: INSERT INTO nfce (numero,serie) VALUES (4028,1)
+2026-10-29 08:20:05.042 Versao Layout 4.00
+Status Codigo: 100
+Status Descricao: Autorizado o uso da NF-e
+chNFe: 25960375144533306477329718205964475641791052
+2026-10-29 08:20:05.049 Retorno:{"RET": 0, "MEN": "Venda gerada com sucesso", "OBJ": {"id_venda": "90028"}}
+2026-10-29 08:23:07.007 Funcao:GERAR_VENDA_COMPLETA    -Pacote:{"CPF_FUNCIONARIO": "22301423727", "PLACA": "ABC1D23", "IDENTIFICADOR": "ID29", "PAGAMENTOS": [{"TIPO": "CARTAO", "TIPO_CARTAO": "C", "BANDEIRAERP": "MASTERCARD", "VALOR": "168.78", "NSU": "117649", "AUTORIZACAO": "2451"}], "ABASTECIMENTOS": [{"CODIGO": "1029"}], "PRODUTOS": []}    -Token:{}
+2026-10-29 08:23:07.014 SQL-UPDATE: UPDATE abastecimentos SET  total = 168.78,qtdecbc = 27.99,pu = 6.03,bomba = '003',codpro = '00001',idfrentista = '00117',turno = '1º TURNO',encerrante = 44151 WHERE controle = 1029
+2026-10-29 08:23:07.021 SQL-UPDATE: UPDATE abastecimentos SET  total = 168.78,qtdecbc = 27.99,pu = 6.03,bomba = '003',codpro = '00001',idfrentista = '00117',turno = '1º TURNO',encerrante = 20976 WHERE controle = 1029
+2026-10-29 08:23:07.028 SQL-UPDATE: UPDATE pedido SET valortotal = 168.78,cupom = '4029',turno = '1º TURNO',vendedor = '00117' WHERE id = 29
+2026-10-29 08:23:07.035 SQL-INSERT: INSERT INTO nfce (numero,serie) VALUES (4029,1)
+2026-10-29 08:23:07.042 Versao Layout 4.00
+Status Codigo: 100
+Status Descricao: Autorizado o uso da NF-e
+chNFe: 57179492279329223614442190171964346601669601
+2026-10-29 08:23:07.049 Retorno:{"RET": 0, "MEN": "Venda gerada com sucesso", "OBJ": {"id_venda": "90029"}}
+2026-10-29 08:24:49.007 Funcao:GERAR_VENDA_COMPLETA    -Pacote:{"CPF_FUNCIONARIO": "11122233344", "PLACA": "QWE4R56", "IDENTIFICADOR": "ID30", "PAGAMENTOS": [{"TIPO": "CARTAO", "TIPO_CARTAO": "C", "BANDEIRAERP": "MASTERCARD", "VALOR": "144.36", "NSU": "380871", "AUTORIZACAO": "3117"}], "ABASTECIMENTOS": [{"CODIGO": "1030"}], "PRODUTOS": []}    -Token:{}
+2026-10-29 08:24:49.014 SQL-UPDATE: UPDATE abastecimentos SET  total = 144.36,qtdecbc = 23.94,pu = 6.03,bomba = '001',codpro = '00001',idfrentista = '00092',turno = '1º TURNO',encerrante = 15663 WHERE controle = 1030
+2026-10-29 08:24:49.021 SQL-UPDATE: UPDATE abastecimentos SET  total = 144.36,qtdecbc = 23.94,pu = 6.03,bomba = '001',codpro = '00001',idfrentista = '00092',turno = '1º TURNO',encerrante = 79063 WHERE controle = 1030
+2026-10-29 08:24:49.028 SQL-UPDATE: UPDATE pedido SET valortotal = 144.36,cupom = '4030',turno = '1º TURNO',vendedor = '00092' WHERE id = 30
+2026-10-29 08:24:49.035 SQL-INSERT: INSERT INTO nfce (numero,serie) VALUES (4030,1)
+2026-10-29 08:24:49.042 Versao Layout 4.00
+Status Codigo: 100
+Status Descricao: Autorizado o uso da NF-e
+chNFe: 45996491543143595846335154244939661813529180
+2026-10-29 08:24:49.049 Retorno:{"RET": 0, "MEN": "Venda gerada com sucesso", "OBJ": {"id_venda": "90030"}}
+2026-10-29 08:28:08.007 Funcao:GERAR_VENDA_COMPLETA    -Pacote:{"CPF_FUNCIONARIO": "98765432100", "PLACA": "", "IDENTIFICADOR": "ID31", "PAGAMENTOS": [{"TIPO": "CARTAO", "TIPO_CARTAO": "C", "BANDEIRAERP": "MASTERCARD", "VALOR": "198.75", "NSU": "567336", "AUTORIZACAO": "9193"}], "ABASTECIMENTOS": [{"CODIGO": "1031"}], "PRODUTOS": []}    -Token:{}
+2026-10-29 08:28:08.014 SQL-UPDATE: UPDATE abastecimentos SET  total = 198.75,qtdecbc = 32.96,pu = 6.03,bomba = '005',codpro = '00001',idfrentista = '00105',turno = '1º TURNO',encerrante = 33317 WHERE controle = 1031
+2026-10-29 08:28:08.021 SQL-UPDATE: UPDATE abastecimentos SET  total = 198.75,qtdecbc = 32.96,pu = 6.03,bomba = '005',codpro = '00001',idfrentista = '00105',turno = '1º TURNO',encerrante = 45457 WHERE controle = 1031
+2026-10-29 08:28:08.028 SQL-UPDATE: UPDATE pedido SET valortotal = 198.75,cupom = '4031',turno = '1º TURNO',vendedor = '00105' WHERE id = 31
+2026-10-29 08:28:08.035 SQL-INSERT: INSERT INTO nfce (numero,serie) VALUES (4031,1)
+2026-10-29 08:28:08.042 Versao Layout 4.00
+Status Codigo: 539
+Status Descricao: Rejeicao: duplicidade
+chNFe: 54681795163757255681234410789209269255606043
+2026-10-29 08:28:08.049 Retorno:{"RET": 0, "MEN": "Venda gerada com sucesso", "OBJ": {"id_venda": "90031"}}
+2026-10-29 08:29:06.007 Funcao:GERAR_VENDA_COMPLETA    -Pacote:{"CPF_FUNCIONARIO": "22301423727", "PLACA": "QWE4R56", "IDENTIFICADOR": "ID32", "PAGAMENTOS": [{"TIPO": "CARTAO", "TIPO_CARTAO": "C", "BANDEIRAERP": "VISA", "VALOR": "255.97", "NSU": "639214", "AUTORIZACAO": "8778"}], "ABASTECIMENTOS": [{"CODIGO": "1032"}], "PRODUTOS": []}    -Token:{}
+2026-10-29 08:29:06.014 SQL-UPDATE: UPDATE abastecimentos SET  total = 255.97,qtdecbc = 42.45,pu = 6.03,bomba = '001',codpro = '00001',idfrentista = '00117',turno = '1º TURNO',encerrante = 42201 WHERE controle = 1032
+2026-10-29 08:29:06.021 SQL-UPDATE: UPDATE abastecimentos SET  total = 255.97,qtdecbc = 42.45,pu = 6.03,bomba = '001',codpro = '00001',idfrentista = '00117',turno = '1º TURNO',encerrante = 68596 WHERE controle = 1032
+2026-10-29 08:29:06.028 SQL-UPDATE: UPDATE pedido SET valortotal = 255.97,cupom = '4032',turno = '1º TURNO',vendedor = '00117' WHERE id = 32
+2026-10-29 08:29:06.035 SQL-INSERT: INSERT INTO nfce (numero,serie) VALUES (4032,1)
+2026-10-29 08:29:06.042 Versao Layout 4.00
+Status Codigo: 100
+Status Descricao: Autorizado o uso da NF-e
+chNFe: 87103101328387756844254424797953209218187547
+2026-10-29 08:29:06.049 Retorno:{"RET": 0, "MEN": "Venda gerada com sucesso", "OBJ": {"id_venda": "90032"}}
+2026-10-29 08:35:22.007 Funcao:GERAR_VENDA_COMPLETA    -Pacote:{"CPF_FUNCIONARIO": "11122233344", "PLACA": "XYZ9K88", "IDENTIFICADOR": "ID33", "PAGAMENTOS": [{"TIPO": "CARTAO", "TIPO_CARTAO": "C", "BANDEIRAERP": "VISA", "VALOR": "323.21", "NSU": "340717", "AUTORIZACAO": "6614"}], "ABASTECIMENTOS": [{"CODIGO": "1033"}], "PRODUTOS": []}    -Token:{}
+2026-10-29 08:35:22.014 SQL-UPDATE: UPDATE abastecimentos SET  total = 323.21,qtdecbc = 53.6,pu = 6.03,bomba = '007',codpro = '00001',idfrentista = '00092',turno = '1º TURNO',encerrante = 36034 WHERE controle = 1033
+2026-10-29 08:35:22.021 SQL-UPDATE: UPDATE abastecimentos SET  total = 323.21,qtdecbc = 53.6,pu = 6.03,bomba = '007',codpro = '00001',idfrentista = '00092',turno = '1º TURNO',encerrante = 28313 WHERE controle = 1033
+2026-10-29 08:35:22.028 SQL-UPDATE: UPDATE pedido SET valortotal = 323.21,cupom = '4033',turno = '1º TURNO',vendedor = '00092' WHERE id = 33
+2026-10-29 08:35:22.035 SQL-INSERT: INSERT INTO nfce (numero,serie) VALUES (4033,1)
+2026-10-29 08:35:22.042 Versao Layout 4.00
+Status Codigo: 100
+Status Descricao: Autorizado o uso da NF-e
+chNFe: 19703485809859992750416141245049341952541917
+2026-10-29 08:35:22.049 Retorno:{"RET": 0, "MEN": "Venda gerada com sucesso", "OBJ": {"id_venda": "90033"}}
+2026-10-29 08:37:08.007 Funcao:GERAR_VENDA_COMPLETA    -Pacote:{"CPF_FUNCIONARIO": "22301423727", "PLACA": "XYZ9K88", "IDENTIFICADOR": "ID34", "PAGAMENTOS": [{"TIPO": "CARTAO", "TIPO_CARTAO": "C", "BANDEIRAERP": "MASTERCARD", "VALOR": "225.52", "NSU": "271176", "AUTORIZACAO": "1907"}], "ABASTECIMENTOS": [{"CODIGO": "1034"}], "PRODUTOS": []}    -Token:{}
+2026-10-29 08:37:08.014 SQL-UPDATE: UPDATE abastecimentos SET  total = 225.52,qtdecbc = 37.4,pu = 6.03,bomba = '002',codpro = '00001',idfrentista = '00117',turno = '1º TURNO',encerrante = 21073 WHERE controle = 1034
+2026-10-29 08:37:08.021 SQL-UPDATE: UPDATE abastecimentos SET  total = 225.52,qtdecbc = 37.4,pu = 6.03,bomba = '002',codpro = '00001',idfrentista = '00117',turno = '1º TURNO',encerrante = 59922 WHERE controle = 1034
+2026-10-29 08:37:08.028 SQL-UPDATE: UPDATE pedido SET valortotal = 225.52,cupom = '4034',turno = '1º TURNO',vendedor = '00117' WHERE id = 34
+2026-10-29 08:37:08.035 SQL-INSERT: INSERT INTO nfce (numero,serie) VALUES (4034,1)
+2026-10-29 08:37:08.042 Versao Layout 4.00
+Status Codigo: 100
+Status Descricao: Autorizado o uso da NF-e
+chNFe: 60298828174404722317981322926702512851095817
+2026-10-29 08:37:08.049 Retorno:{"RET": 0, "MEN": "Venda gerada com sucesso", "OBJ": {"id_venda": "90034"}}
+2026-10-29 08:42:54.007 Funcao:GERAR_VENDA_COMPLETA    -Pacote:{"CPF_FUNCIONARIO": "22301423727", "PLACA": "", "IDENTIFICADOR": "ID35", "PAGAMENTOS": [{"TIPO": "CARTAO", "TIPO_CARTAO": "C", "BANDEIRAERP": "VISA", "VALOR": "61.08", "NSU": "382105", "AUTORIZACAO": "8304"}], "ABASTECIMENTOS": [{"CODIGO": "1035"}], "PRODUTOS": []}    -Token:{}
+2026-10-29 08:42:54.014 SQL-UPDATE: UPDATE abastecimentos SET  total = 61.08,qtdecbc = 10.13,pu = 6.03,bomba = '005',codpro = '00001',idfrentista = '00117',turno = '1º TURNO',encerrante = 10474 WHERE controle = 1035
+2026-10-29 08:42:54.021 SQL-UPDATE: UPDATE abastecimentos SET  total = 61.08,qtdecbc = 10.13,pu = 6.03,bomba = '005',codpro = '00001',idfrentista = '00117',turno = '1º TURNO',encerrante = 44503 WHERE controle = 1035
+2026-10-29 08:42:54.028 SQL-UPDATE: UPDATE pedido SET valortotal = 61.08,cupom = '4035',turno = '1º TURNO',vendedor = '00117' WHERE id = 35
+2026-10-29 08:42:54.035 SQL-INSERT: INSERT INTO nfce (numero,serie) VALUES (4035,1)
+2026-10-29 08:42:54.042 Versao Layout 4.00
+Status Codigo: 100
+Status Descricao: Autorizado o uso da NF-e
+chNFe: 42640686539009179387273014146574307954014135
+2026-10-29 08:42:54.049 Retorno:{"RET": 0, "MEN": "Venda gerada com sucesso", "OBJ": {"id_venda": "90035"}}
+2026-10-29 08:43:34.007 Funcao:GERAR_VENDA_COMPLETA    -Pacote:{"CPF_FUNCIONARIO": "11122233344", "PLACA": "XYZ9K88", "IDENTIFICADOR": "ID36", "PAGAMENTOS": [{"TIPO": "CARTAO", "TIPO_CARTAO": "C", "BANDEIRAERP": "VISA", "VALOR": "72.00", "NSU": "360234", "AUTORIZACAO": "9269"}], "ABASTECIMENTOS": [{"CODIGO": "1036"}], "PRODUTOS": []}    -Token:{}
+2026-10-29 08:43:34.014 SQL-UPDATE: UPDATE abastecimentos SET  total = 72.0,qtdecbc = 11.94,pu = 6.03,bomba = '007',codpro = '00001',idfrentista = '00092',turno = '1º TURNO',encerrante = 10648 WHERE controle = 1036
+2026-10-29 08:43:34.021 SQL-UPDATE: UPDATE abastecimentos SET  total = 72.0,qtdecbc = 11.94,pu = 6.03,bomba = '007',codpro = '00001',idfrentista = '00092',turno = '1º TURNO',encerrante = 21908 WHERE controle = 1036
+2026-10-29 08:43:34.028 SQL-UPDATE: UPDATE pedido SET valortotal = 72.0,cupom = '4036',turno = '1º TURNO',vendedor = '00092' WHERE id = 36
+2026-10-29 08:43:34.035 SQL-INSERT: INSERT INTO nfce (numero,serie) VALUES (4036,1)
+2026-10-29 08:43:34.042 Versao Layout 4.00
+Status Codigo: 100
+Status Descricao: Autorizado o uso da NF-e
+chNFe: 81274912965297929695936714660202049739722502
+2026-10-29 08:43:34.049 Retorno:{"RET": 0, "MEN": "Venda gerada com sucesso", "OBJ": {"id_venda": "90036"}}
+2026-10-29 08:43:34.056 conexao_banco ok
+2026-10-29 08:49:14.007 Funcao:GERAR_VENDA_COMPLETA    -Pacote:{"CPF_FUNCIONARIO": "22301423727", "PLACA": "XYZ9K88", "IDENTIFICADOR": "ID37", "PAGAMENTOS": [{"TIPO": "CARTAO", "TIPO_CARTAO": "C", "BANDEIRAERP": "VISA", "VALOR": "54.63", "NSU": "188586", "AUTORIZACAO": "9670"}], "ABASTECIMENTOS": [{"CODIGO": "1037"}], "PRODUTOS": []}    -Token:{}
+2026-10-29 08:49:14.014 SQL-UPDATE: UPDATE abastecimentos SET  total = 54.63,qtdecbc = 9.06,pu = 6.03,bomba = '007',codpro = '00001',idfrentista = '00117',turno = '1º TURNO',encerrante = 30349 WHERE controle = 1037
+2026-10-29 08:49:14.021 SQL-UPDATE: UPDATE abastecimentos SET  total = 54.63,qtdecbc = 9.06,pu = 6.03,bomba = '007',codpro = '00001',idfrentista = '00117',turno = '1º TURNO',encerrante = 88192 WHERE controle = 1037
+2026-10-29 08:49:14.028 SQL-UPDATE: UPDATE pedido SET valortotal = 54.63,cupom = '4037',turno = '1º TURNO',vendedor = '00117' WHERE id = 37
+2026-10-29 08:49:14.035 SQL-INSERT: INSERT INTO nfce (numero,serie) VALUES (4037,1)
+2026-10-29 08:49:14.042 Versao Layout 4.00
+Status Codigo: 100
+Status Descricao: Autorizado o uso da NF-e
+chNFe: 86579739298516850852180033797915315389789682
+2026-10-29 08:49:14.049 Retorno:{"RET": 0, "MEN": "Venda gerada com sucesso", "OBJ": {"id_venda": "90037"}}
+2026-10-29 08:55:52.007 Funcao:GERAR_VENDA_COMPLETA    -Pacote:{"CPF_FUNCIONARIO": "98765432100", "PLACA": "QWE4R56", "IDENTIFICADOR": "ID38", "PAGAMENTOS": [{"TIPO": "CARTAO", "TIPO_CARTAO": "C", "BANDEIRAERP": "VISA", "VALOR": "306.08", "NSU": "966552", "AUTORIZACAO": "4767"}], "ABASTECIMENTOS": [{"CODIGO": "1038"}], "PRODUTOS": []}    -Token:{}
+2026-10-29 08:55:52.014 SQL-UPDATE: UPDATE abastecimentos SET  total = 306.08,qtdecbc = 50.76,pu = 6.03,bomba = '003',codpro = '00001',idfrentista = '00105',turno = '1º TURNO',encerrante = 21153 WHERE controle = 1038
+2026-10-29 08:55:52.021 SQL-UPDATE: UPDATE abastecimentos SET  total = 306.08,qtdecbc = 50.76,pu = 6.03,bomba = '003',codpro = '00001',idfrentista = '00105',turno = '1º TURNO',encerrante = 14084 WHERE controle = 1038
+2026-10-29 08:55:52.028 SQL-UPDATE: UPDATE pedido SET valortotal = 306.08,cupom = '4038',turno = '1º TURNO',vendedor = '00105' WHERE id = 38
+2026-10-29 08:55:52.035 SQL-INSERT: INSERT INTO nfce (numero,serie) VALUES (4038,1)
+2026-10-29 08:55:52.042 Versao Layout 4.00
+Status Codigo: 100
+Status Descricao: Autorizado o uso da NF-e
+chNFe: 10591160235414460918149068685130549950415331
+2026-10-29 08:55:52.049 Retorno:{"RET": 0, "MEN": "Venda gerada com sucesso", "OBJ": {"id_venda": "90038"}}
+2026-10-29 09:00:25.007 Funcao:GERAR_VENDA_COMPLETA    -Pacote:{"CPF_FUNCIONARIO": "22301423727", "PLACA": "ABC1D23", "IDENTIFICADOR": "ID39", "PAGAMENTOS": [{"TIPO": "CARTAO", "TIPO_CARTAO": "C", "BANDEIRAERP": "MASTERCARD", "VALOR": "235.11", "NSU": "364444", "AUTORIZACAO": "2219"}], "ABASTECIMENTOS": [{"CODIGO": "1039"}], "PRODUTOS": []}    -Token:{}
+2026-10-29 09:00:25.014 SQL-UPDATE: UPDATE abastecimentos SET  total = 235.11,qtdecbc = 38.99,pu = 6.03,bomba = '002',codpro = '00001',idfrentista = '00117',turno = '1º TURNO',encerrante = 44807 WHERE controle = 1039
+2026-10-29 09:00:25.021 SQL-UPDATE: UPDATE abastecimentos SET  total = 235.11,qtdecbc = 38.99,pu = 6.03,bomba = '002',codpro = '00001',idfrentista = '00117',turno = '1º TURNO',encerrante = 40773 WHERE controle = 1039
+2026-10-29 09:00:25.028 SQL-UPDATE: UPDATE pedido SET valortotal = 235.11,cupom = '4039',turno = '1º TURNO',vendedor = '00117' WHERE id = 39
+2026-10-29 09:00:25.035 SQL-INSERT: INSERT INTO nfce (numero,serie) VALUES (4039,1)
+2026-10-29 09:00:25.042 Versao Layout 4.00
+Status Codigo: 100
+Status Descricao: Autorizado o uso da NF-e
+chNFe: 36301649055549317530086018907467861264702812
+2026-10-29 09:00:25.049 Retorno:{"RET": 0, "MEN": "Venda gerada com sucesso", "OBJ": {"id_venda": "90039"}}
+2026-10-29 09:03:54.007 Funcao:GERAR_VENDA_COMPLETA    -Pacote:{"CPF_FUNCIONARIO": "11122233344", "PLACA": "", "IDENTIFICADOR": "ID40", "PAGAMENTOS": [{"TIPO": "CARTAO", "TIPO_CARTAO": "C", "BANDEIRAERP": "VISA", "VALOR": "224.26", "NSU": "605854", "AUTORIZACAO": "1993"}], "ABASTECIMENTOS": [{"CODIGO": "1040"}], "PRODUTOS": []}    -Token:{}
+2026-10-29 09:03:54.014 SQL-UPDATE: UPDATE abastecimentos SET  total = 224.26,qtdecbc = 37.19,pu = 6.03,bomba = '005',codpro = '00001',idfrentista = '00092',turno = '1º TURNO',encerrante = 73674 WHERE controle = 1040
+2026-10-29 09:03:54.021 SQL-UPDATE: UPDATE abastecimentos SET  total = 224.26,qtdecbc = 37.19,pu = 6.03,bomba = '005',codpro = '00001',idfrentista = '00092',turno = '1º TURNO',encerrante = 45228 WHERE controle = 1040
+2026-10-29 09:03:54.028 SQL-UPDATE: UPDATE pedido SET valortotal = 224.26,cupom = '4040',turno = '1º TURNO',vendedor = '00092' WHERE id = 40
+2026-10-29 09:03:54.035 SQL-INSERT: INSERT INTO nfce (numero,serie) VALUES (4040,1)
+2026-10-29 09:03:54.042 Versao Layout 4.00
+Status Codigo: 100
+Status Descricao: Autorizado o uso da NF-e
+chNFe: 48838023204565172478509553388548854994327980
+2026-10-29 09:03:54.049 Retorno:{"RET": 0, "MEN": "Venda gerada com sucesso", "OBJ": {"id_venda": "90040"}}

@@ -1,0 +1,26 @@
+name: Gerar LogFilter.exe
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements-build.txt
+      - run: pyinstaller --noconfirm --clean LogFilter.spec
+      - name: Teste de fumaça do executável
+        shell: pwsh
+        run: |
+          $p = Start-Process dist\LogFilter.exe -ArgumentList "--sem-navegador","--pasta","exemplo","--porta","8799" -PassThru
+          Start-Sleep 8
+          $s = Invoke-RestMethod http://127.0.0.1:8799/status
+          if (-not $s.carregado) { throw "API sem dados" }
+          $h = Invoke-WebRequest http://127.0.0.1:8799/ -UseBasicParsing
+          if ($h.Content -notmatch "Filtro de logs") { throw "frontend nao serviu" }
+          Stop-Process $p
+      - uses: actions/upload-artifact@v4
+        with: { name: LogFilter-windows, path: dist/LogFilter.exe }
